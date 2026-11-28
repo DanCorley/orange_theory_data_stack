@@ -1,0 +1,54 @@
+version: 1
+type: metrics_view
+
+display_name: Class replay
+connector: ducklake
+database: catalog
+database_schema: marts
+table: telemetry_minutes
+timeseries: class_started_at
+smallest_time_grain: day
+
+dimensions:
+  - name: class
+    display_name: Class
+    expression: strftime(class_started_at, '%Y-%m-%d') || ' ' || class_name
+  - name: class_type
+    display_name: Class type
+    column: class_type
+  - name: coach
+    display_name: Coach
+    column: coach_name
+  - name: minute_of_class
+    display_name: Minute of class
+    column: minute_of_class
+
+measures:
+  - name: avg_hr
+    display_name: Avg HR
+    expression: avg(avg_hr)
+    format_d3: ".1f"
+  - name: max_hr
+    display_name: Max HR
+    expression: max(max_hr)
+    format_d3: ","
+  - name: avg_tread_speed
+    display_name: Avg tread speed
+    expression: avg(avg_tread_speed)
+    format_d3: ".1f"
+  - name: avg_tread_incline
+    display_name: Avg tread incline
+    expression: avg(avg_tread_incline)
+    format_d3: ".1f"
+  - name: avg_row_speed
+    display_name: Avg row speed
+    expression: avg(avg_row_speed)
+    format_d3: ".1f"
+  - name: splats
+    display_name: Splats
+    expression: max(splats)
+    format_d3: ","
+  - name: calories
+    display_name: Calories
+    expression: max(calories)
+    format_d3: ","

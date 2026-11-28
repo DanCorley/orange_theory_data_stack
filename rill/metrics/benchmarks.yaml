@@ -1,0 +1,46 @@
+version: 1
+type: metrics_view
+
+display_name: Benchmarks
+connector: ducklake
+database: catalog
+database_schema: marts
+table: benchmark_attempts
+timeseries: attempt_at
+smallest_time_grain: day
+
+dimensions:
+  - name: challenge
+    display_name: Challenge
+    column: challenge_name
+  - name: result_unit
+    display_name: Result unit
+    column: result_unit
+  - name: class_name
+    display_name: Class
+    column: class_name
+  - name: coach
+    display_name: Coach
+    column: coach_name
+
+measures:
+  - name: attempts
+    display_name: Attempts
+    expression: count(*)
+    format_d3: ","
+  - name: min_result
+    display_name: Min result
+    expression: min(result_value)
+    format_d3: ".2f"
+  - name: max_result
+    display_name: Max result
+    expression: max(result_value)
+    format_d3: ".2f"
+  - name: avg_result
+    display_name: Avg result
+    expression: avg(result_value)
+    format_d3: ".2f"
+  - name: latest_result
+    display_name: Latest result
+    expression: arg_max(result_value, attempt_at)
+    format_d3: ".2f"

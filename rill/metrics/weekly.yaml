@@ -1,0 +1,36 @@
+version: 1
+type: metrics_view
+
+display_name: Weekly training
+connector: ducklake
+database: catalog
+database_schema: marts
+table: bookings_weekly
+timeseries: week_start
+smallest_time_grain: week
+
+measures:
+  - name: classes
+    display_name: Classes
+    expression: sum(classes)
+    format_d3: ","
+  - name: completed_classes
+    display_name: Completed classes
+    expression: sum(completed_classes)
+    format_d3: ","
+  - name: splat_points
+    display_name: Splat points
+    expression: sum(splat_points)
+    format_d3: ","
+  - name: calories
+    display_name: Calories
+    expression: sum(calories)
+    format_d3: ","
+  - name: avg_splat_points
+    display_name: Avg splat points
+    expression: sum(splat_points) / nullif(sum(completed_classes), 0)
+    format_d3: ".1f"
+  - name: rolling_4w_avg_splat_points
+    display_name: Rolling 4-week avg splats
+    expression: avg(rolling_4w_avg_splat_points)
+    format_d3: ".1f"

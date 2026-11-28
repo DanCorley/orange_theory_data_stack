@@ -1,0 +1,42 @@
+version: 1
+type: metrics_view
+
+display_name: Heart-rate zones
+connector: ducklake
+database: catalog
+database_schema: marts
+table: zone_summary
+timeseries: class_started_at
+smallest_time_grain: day
+
+dimensions:
+  - name: zone
+    display_name: Zone
+    column: zone
+  - name: class_type
+    display_name: Class type
+    column: class_type
+  - name: coach
+    display_name: Coach
+    column: coach_name
+  - name: class
+    display_name: Class
+    expression: strftime(class_started_at, '%Y-%m-%d') || ' ' || class_name
+
+measures:
+  - name: minutes_in_zone
+    display_name: Minutes in zone
+    expression: sum(minutes_in_zone)
+    format_d3: ","
+  - name: orange_red_minutes
+    display_name: Orange + red minutes
+    expression: sum(minutes_in_zone) filter (where zone in ('orange', 'red'))
+    format_d3: ","
+  - name: orange_red_percent
+    display_name: Orange + red percent
+    expression: avg(percent_minutes_in_zone) filter (where zone in ('orange', 'red'))
+    format_preset: percentage
+  - name: classes
+    display_name: Classes
+    expression: count(distinct booking_id)
+    format_d3: ","

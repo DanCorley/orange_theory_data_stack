@@ -1,0 +1,6 @@
+compiler: rillv1
+
+display_name: Orange Theory
+description: Local Orange Theory workout analytics over DuckLake.
+
+olap_connector: ducklake

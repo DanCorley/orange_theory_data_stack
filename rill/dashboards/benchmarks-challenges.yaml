@@ -1,0 +1,26 @@
+type: explore
+
+display_name: Benchmarks & challenges
+metrics_view: benchmarks
+
+dimensions:
+  - challenge
+  - result_unit
+  - class_name
+  - coach
+measures:
+  - attempts
+  - min_result
+  - max_result
+  - avg_result
+  - latest_result
+
+defaults:
+  dimensions:
+    - challenge
+    - result_unit
+  measures:
+    - attempts
+    - latest_result
+  time_range: P5Y
+  comparison_mode: none

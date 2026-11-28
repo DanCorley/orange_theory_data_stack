@@ -1,0 +1,28 @@
+type: explore
+
+display_name: Heart rate & zones
+metrics_view: zones
+
+dimensions:
+  - zone
+  - class_type
+  - coach
+  - class
+measures:
+  - minutes_in_zone
+  - orange_red_minutes
+  - orange_red_percent
+  - classes
+
+time_zones:
+  - America/Chicago
+lock_time_zone: true
+
+defaults:
+  dimensions:
+    - zone
+  measures:
+    - minutes_in_zone
+    - orange_red_percent
+  time_range: P12M
+  comparison_mode: time

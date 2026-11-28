@@ -8,15 +8,17 @@ PYTHON := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 DUCKLAKE_CATALOG := $(CURDIR)/data/ducklake/catalog.sqlite
 DUCKLAKE_DATA := $(CURDIR)/data/ducklake/files
+RILL ?= rill
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup venv requirements run full-refresh compact run-dbt
+.PHONY: help setup venv requirements run full-refresh compact run-dbt rill
 
 help:
 	@echo "Common:"
 	@echo "  make setup             Create .env and install dependencies"
 	@echo "  make run               Load data and build dbt views"
+	@echo "  make rill              Start Rill at http://localhost:9009"
 	@echo ""
 	@echo "Warehouse:"
 	@echo "  make full-refresh      Reload raw tables"
@@ -49,3 +51,7 @@ compact:
 
 run-dbt:
 	OTF_DUCKLAKE_CATALOG=$(DUCKLAKE_CATALOG) OTF_DUCKLAKE_DATA=$(DUCKLAKE_DATA) $(VENV)/bin/dbt build --project-dir duck_dbt --profiles-dir duck_dbt
+
+rill:
+	@printf 'OTF_DUCKLAKE_CATALOG=%s\nOTF_DUCKLAKE_DATA=%s\n' "$(DUCKLAKE_CATALOG)" "$(DUCKLAKE_DATA)" > rill/.env
+	$(RILL) start rill

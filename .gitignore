@@ -187,3 +187,6 @@ data/*
 
 # Lightdash CLI local state
 lightdash/.lightdash-metadata.json
+
+# Rill local runtime state
+rill/tmp/

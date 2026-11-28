@@ -1,0 +1,70 @@
+version: 1
+type: metrics_view
+
+display_name: Classes
+connector: ducklake
+database: catalog
+database_schema: marts
+table: bookings_current
+timeseries: class__starts_at
+smallest_time_grain: day
+
+dimensions:
+  - name: class_name
+    display_name: Class
+    column: class__name
+  - name: class_type
+    display_name: Class type
+    column: class__type
+  - name: coach
+    display_name: Coach
+    column: class__coach__first_name
+  - name: studio
+    display_name: Studio
+    column: class__studio__name
+  - name: day_of_week
+    display_name: Day of week
+    expression: dayname(class__starts_at_local)
+  - name: hour_of_day
+    display_name: Hour of day
+    expression: extract(hour from class__starts_at_local)
+  - name: canceled
+    display_name: Canceled
+    column: canceled
+  - name: class
+    display_name: Class
+    expression: strftime(class__starts_at_local, '%Y-%m-%d') || ' ' || class__name
+
+measures:
+  - name: classes
+    display_name: Classes
+    expression: count(*)
+    format_d3: ","
+  - name: completed_classes
+    display_name: Completed classes
+    expression: count(workout__splat_points)
+    format_d3: ","
+  - name: splat_points
+    display_name: Splat points
+    expression: sum(workout__splat_points) filter (where not canceled)
+    format_d3: ","
+  - name: calories
+    display_name: Calories
+    expression: sum(workout__calories_burned) filter (where not canceled)
+    format_d3: ","
+  - name: avg_splat_points
+    display_name: Avg splat points
+    expression: avg(workout__splat_points) filter (where not canceled)
+    format_d3: ".1f"
+  - name: cancellation_rate
+    display_name: Cancellation rate
+    expression: avg(case when canceled then 1.0 else 0.0 end)
+    format_preset: percentage
+  - name: avg_booking_lead_time_days
+    display_name: Avg booking lead time (days)
+    expression: avg(date_diff('day', created_at, class__starts_at))
+    format_d3: ".1f"
+  - name: weekend_classes
+    display_name: Weekend classes
+    expression: count(*) filter (where dayofweek(class__starts_at_local) in (0, 6))
+    format_d3: ","
