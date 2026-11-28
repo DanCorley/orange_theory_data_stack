@@ -11,7 +11,7 @@ DUCKLAKE_DATA := $(CURDIR)/data/ducklake/files
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup venv requirements run full-refresh compact run-dbt
+.PHONY: help setup venv requirements run full-refresh compact run-dbt lint format test precommit
 
 help:
 	@echo "Common:"
@@ -22,6 +22,12 @@ help:
 	@echo "  make full-refresh      Reload raw tables"
 	@echo "  make compact           Compact DuckLake files"
 	@echo "  make run-dbt           Run dbt only"
+	@echo ""
+	@echo "Development:"
+	@echo "  make lint              Run SQLFluff"
+	@echo "  make format            Run Ruff"
+	@echo "  make test              Run tests"
+	@echo "  make precommit         Run pre-commit"
 
 setup:
 	@if [ ! -f .env ]; then cp .env.example .env; echo "Created .env - fill in your Orange Theory credentials."; fi
@@ -49,3 +55,16 @@ compact:
 
 run-dbt:
 	OTF_DUCKLAKE_CATALOG=$(DUCKLAKE_CATALOG) OTF_DUCKLAKE_DATA=$(DUCKLAKE_DATA) $(VENV)/bin/dbt build --project-dir duck_dbt --profiles-dir duck_dbt
+
+lint:
+	scripts/lint_sql.sh
+
+format:
+	$(VENV)/bin/ruff format .
+	$(VENV)/bin/ruff check --fix .
+
+test:
+	$(VENV)/bin/pytest
+
+precommit:
+	$(VENV)/bin/pre-commit run --all-files
