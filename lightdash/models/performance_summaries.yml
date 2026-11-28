@@ -1,0 +1,239 @@
+type: model
+name: performance_summaries
+label: Workout performance
+description: Per-workout performance summary, one row per completed workout.
+
+sql_from: "ducklake.marts.performance_summaries"
+
+dimensions:
+  - name: performance_summary_id
+    sql: ${TABLE}.performance_summary_id
+    type: string
+    hidden: true
+
+  - name: booking_id
+    sql: ${TABLE}.booking_id
+    type: string
+    hidden: true
+
+  - name: class_started_at
+    sql: ${TABLE}.class__starts_at_local
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: class_name
+    sql: ${TABLE}.class__name
+    type: string
+
+  - name: class_type
+    sql: ${TABLE}.class__type
+    type: string
+
+  - name: calories_burned
+    sql: ${TABLE}.calories_burned
+    type: number
+    label: Calories burned
+    format: "#,##0"
+
+  - name: splat_points
+    sql: ${TABLE}.splat_points
+    type: number
+    label: Splat points
+    format: "#,##0"
+
+  - name: steps
+    sql: ${TABLE}.step_count
+    type: number
+    format: "#,##0"
+
+  - name: peak_hr
+    sql: ${TABLE}.peak_hr
+    type: number
+    label: Peak heart rate
+    format: "#,##0"
+
+  - name: peak_hr_percent
+    sql: ${TABLE}.peak_hr_percent
+    type: number
+    label: Peak heart rate %
+    format: "#,##0.0"
+
+  - name: avg_hr
+    sql: ${TABLE}.avg_hr
+    type: number
+    label: Avg heart rate
+    format: "#,##0"
+
+  - name: avg_hr_percent
+    sql: ${TABLE}.avg_hr_percent
+    type: number
+    label: Avg heart rate %
+    format: "#,##0.0"
+
+  - name: treadmill_avg_speed
+    sql: ${TABLE}.treadmill__avg_speed_value
+    type: number
+    label: Treadmill avg speed
+    format: "#,##0.0"
+
+  - name: treadmill_max_speed
+    sql: ${TABLE}.treadmill__max_speed_value
+    type: number
+    label: Treadmill max speed
+    format: "#,##0.0"
+
+  - name: treadmill_avg_incline
+    sql: ${TABLE}.treadmill__avg_incline_value
+    type: number
+    label: Treadmill avg incline
+    format: "#,##0.0"
+
+  - name: treadmill_max_incline
+    sql: ${TABLE}.treadmill__max_incline_value
+    type: number
+    label: Treadmill max incline
+    format: "#,##0.0"
+
+  - name: treadmill_total_distance
+    sql: ${TABLE}.treadmill__total_distance_value
+    type: number
+    label: Treadmill distance
+    format: "#,##0.00"
+
+  - name: treadmill_elevation_gained
+    sql: ${TABLE}.treadmill__elevation_gained_value
+    type: number
+    label: Treadmill elevation gained
+    format: "#,##0"
+
+  - name: rower_total_distance
+    sql: ${TABLE}.rower__total_distance_value
+    type: number
+    label: Rower distance
+    format: "#,##0"
+
+  - name: rower_avg_power
+    sql: ${TABLE}.rower__avg_power_value
+    type: number
+    label: Rower avg power
+    format: "#,##0"
+
+  - name: rower_max_power
+    sql: ${TABLE}.rower__max_power_value
+    type: number
+    label: Rower max power
+    format: "#,##0"
+
+  - name: rower_avg_cadence
+    sql: ${TABLE}.rower__avg_cadence_value
+    type: number
+    label: Rower avg cadence
+    format: "#,##0.0"
+
+metrics:
+  workout_count:
+    type: count
+    sql: ${TABLE}.performance_summary_id
+    label: Workouts
+    format: "#,##0"
+
+  total_calories:
+    type: sum
+    sql: ${TABLE}.calories_burned
+    label: Total calories
+    format: "#,##0"
+
+  total_splat_points:
+    type: sum
+    sql: ${TABLE}.splat_points
+    label: Total splat points
+    format: "#,##0"
+
+  avg_calories:
+    type: average
+    sql: ${TABLE}.calories_burned
+    label: Avg calories
+    format: "#,##0"
+
+  avg_splat_points:
+    type: average
+    sql: ${TABLE}.splat_points
+    label: Avg splat points
+    format: "#,##0.0"
+
+  avg_heart_rate:
+    type: average
+    sql: ${TABLE}.avg_hr
+    label: Avg heart rate
+    format: "#,##0"
+
+  avg_heart_rate_percent:
+    type: average
+    sql: ${TABLE}.avg_hr_percent
+    label: Avg heart rate %
+    format: "#,##0.0"
+
+  max_peak_hr:
+    type: max
+    sql: ${TABLE}.peak_hr
+    label: Max peak heart rate
+    format: "#,##0"
+
+  avg_peak_hr_percent:
+    type: average
+    sql: ${TABLE}.peak_hr_percent
+    label: Avg peak heart rate %
+    format: "#,##0.0"
+
+  total_treadmill_distance:
+    type: sum
+    sql: ${TABLE}.treadmill__total_distance_value
+    label: Total treadmill distance
+    format: "#,##0.00"
+
+  avg_treadmill_distance:
+    type: average
+    sql: ${TABLE}.treadmill__total_distance_value
+    label: Avg treadmill distance
+    format: "#,##0.00"
+
+  avg_treadmill_speed:
+    type: average
+    sql: ${TABLE}.treadmill__avg_speed_value
+    label: Avg treadmill speed
+    format: "#,##0.0"
+
+  max_treadmill_speed:
+    type: max
+    sql: ${TABLE}.treadmill__max_speed_value
+    label: Max treadmill speed
+    format: "#,##0.0"
+
+  total_rower_distance:
+    type: sum
+    sql: ${TABLE}.rower__total_distance_value
+    label: Total rower distance
+    format: "#,##0"
+
+  avg_rower_distance:
+    type: average
+    sql: ${TABLE}.rower__total_distance_value
+    label: Avg rower distance
+    format: "#,##0"
+
+  avg_rower_power:
+    type: average
+    sql: ${TABLE}.rower__avg_power_value
+    label: Avg rower power
+    format: "#,##0"
+
+  max_rower_power:
+    type: max
+    sql: ${TABLE}.rower__max_power_value
+    label: Max rower power
+    format: "#,##0"

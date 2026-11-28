@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Completed classes
+    selectedField: bookings_current_completed_class_count
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: bookings_current
+  filters: {}
+  limit: 1
+  metrics:
+    - bookings_current_completed_class_count
+  tableCalculations: []
+  sorts: []
+name: Completed classes
+slug: completed-classes
+spaceSlug: otf
+tableName: bookings_current
+version: 1

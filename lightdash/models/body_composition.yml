@@ -1,0 +1,111 @@
+type: model
+name: body_composition
+label: Body composition
+description: InBody scans over time.
+
+sql_from: "ducklake.marts.body_composition"
+
+dimensions:
+  - name: scan_result_uuid
+    sql: ${TABLE}.scan_result_uuid
+    type: string
+    hidden: true
+
+  - name: test_datetime
+    sql: ${TABLE}.test_datetime
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: weight
+    sql: ${TABLE}.weight
+    type: number
+    format: "#,##0.0"
+
+  - name: bmi
+    sql: coalesce(${TABLE}.bmi__v_double, ${TABLE}.bmi)
+    type: number
+    format: "#,##0.0"
+
+  - name: bmr
+    sql: ${TABLE}.bmr
+    type: number
+    label: Basal metabolic rate
+    format: "#,##0"
+
+  - name: body_fat_percent
+    sql: ${TABLE}.pbf
+    type: number
+    label: Body fat %
+    format: "#,##0.0"
+
+  - name: lean_body_mass
+    sql: ${TABLE}.lbm
+    type: number
+    label: Lean body mass
+    format: "#,##0.0"
+
+  - name: body_fat_mass
+    sql: ${TABLE}.bfm
+    type: number
+    label: Body fat mass
+    format: "#,##0.0"
+
+  - name: skeletal_muscle_mass
+    sql: ${TABLE}.smm
+    type: number
+    label: Skeletal muscle mass
+    format: "#,##0.0"
+
+metrics:
+  scan_count:
+    type: count
+    sql: ${TABLE}.scan_result_uuid
+    label: Scans
+    format: "#,##0"
+
+  avg_weight:
+    type: average
+    sql: ${TABLE}.weight
+    label: Avg weight
+    format: "#,##0.0"
+
+  avg_body_fat_percent:
+    type: average
+    sql: ${TABLE}.pbf
+    label: Avg body fat %
+    format: "#,##0.0"
+
+  avg_lean_body_mass:
+    type: average
+    sql: ${TABLE}.lbm
+    label: Avg lean body mass
+    format: "#,##0.0"
+
+  avg_bmi:
+    type: average
+    sql: coalesce(${TABLE}.bmi__v_double, ${TABLE}.bmi)
+    label: Avg BMI
+    format: "#,##0.0"
+
+  avg_body_fat_mass:
+    type: average
+    sql: ${TABLE}.bfm
+    label: Avg body fat mass
+    format: "#,##0.0"
+
+  avg_skeletal_muscle_mass:
+    type: average
+    sql: ${TABLE}.smm
+    label: Avg skeletal muscle mass
+    format: "#,##0.0"
+
+  avg_bmr:
+    type: average
+    sql: ${TABLE}.bmr
+    label: Avg basal metabolic rate
+    format: "#,##0"

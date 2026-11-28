@@ -4,13 +4,14 @@ This project reverse engineers the Orange Theory Fitness APIs to extract workout
 data for local, personal use. **Your data stays local - no data is stored on any
 remote server**, prioritizing your privacy.
 
-dlt extracts the API data into DuckLake, and dbt builds the marts in the same
-catalog. The marts are ready to be queried by a BI tool.
+dlt extracts the API data into DuckLake, dbt builds the marts in the same
+catalog, and Lightdash reads those marts directly.
 
 ```text
 Orange Theory API
   └─ dlt ──> DuckLake / raw
                  └─ dbt ──> DuckLake / marts
+                                 └─ Lightdash
 ```
 
 ## Key Features
@@ -20,8 +21,9 @@ Orange Theory API
   dlt merges updates instead of replacing the whole dataset.
 - **DuckLake storage:** raw and transformed data live in one catalog, backed by
   local Parquet files and a local SQLite catalog.
-- **Mostly views:** dbt models are views, so new dlt rows flow into the marts
+- **Mostly views:** dbt models are views, so new dlt rows flow into Lightdash
   without rerunning dbt. Rerun dbt only when model SQL or schemas change.
+- **Lightdash:** code-defined models, charts, and dashboards.
 
 ## Tech Stack
 
@@ -29,11 +31,14 @@ Orange Theory API
 - **DuckLake:** [https://ducklake.select](https://ducklake.select) - lakehouse
   format over Parquet with a SQLite catalog.
 - **dbt:** [https://www.getdbt.com](https://www.getdbt.com) - transformations.
+- **Lightdash:** [https://www.lightdash.com](https://www.lightdash.com) - BI.
 
 ## Prerequisites
 
 - Python 3.11
 - `make`
+- Docker with Compose v2
+- Node.js 20+ (runs the pinned Lightdash CLI through `npx`)
 - An Orange Theory account
 
 ## Getting Started
@@ -67,6 +72,23 @@ Orange Theory API
    runs small while still catching up after a long gap. Cancellations are
    included, and `bookings_current` keeps the latest booking per class.
 
+3. **Start and configure Lightdash**
+
+   ```bash
+   make lightdash
+   ```
+
+   This starts Postgres, MinIO, and Lightdash, waits for health, creates the
+   local admin, organization, project, and `otf` space, then deploys the
+   semantic models, charts, and dashboard.
+
+   Lightdash runs at [http://localhost:8080](http://localhost:8080). The local
+   login is `local@lightdash.test` / `lightdash-local`. The generated
+   `LIGHTDASH_API_KEY` and `LIGHTDASH_PROJECT` are written to `.env` so the
+   later CLI commands work without another login.
+
+   For later sessions, `make lightdash-up` starts the existing stack.
+
 ## Data Layout
 
 ```text
@@ -76,16 +98,37 @@ data/ducklake/
 ```
 
 Both dlt and dbt attach this catalog. dlt writes the `raw` schema; dbt writes
-the `marts` schema.
+the `marts` schema. Lightdash connects to the same catalog with catalog alias
+`ducklake` and schema `marts`.
 
-The catalog is local and single-writer. Running the pipeline while another
-process is querying can briefly block queries; for a local, single-user setup
-this is acceptable.
+The catalog is local and single-writer. Running the pipeline while Lightdash is
+querying can briefly block queries; for a local, single-user setup this is
+acceptable.
 
 ### Full refresh
 
 `--full-refresh` drops the raw tables and reloads them, starting bookings from
 January 1 of the current year.
+
+## Lightdash
+
+```bash
+make lightdash            # start the stack, initializing it if needed
+make lightdash-down       # stop the stack
+make lightdash-lint       # validate native YAML models, charts, and dashboards
+make lightdash-deploy     # update models/explores
+make lightdash-upload     # update charts/dashboards
+make lightdash-reset      # destructive: remove Lightdash metadata and MinIO data
+```
+
+`make lightdash` is the go-to command: it starts Postgres, MinIO, and
+Lightdash, then creates the admin/project/space if they do not exist and
+deploys the current YAML. It is safe to run again. The older
+`make lightdash-bootstrap` name is an alias for the same thing.
+
+The project uses native Lightdash YAML (no dbt dependency) over the
+`ducklake.marts.*` views. The starter dashboard is `orange-theory-overview`.
+Run `make help` to see the short command list.
 
 ## Development
 

@@ -1,0 +1,171 @@
+type: model
+name: bookings_current
+label: Classes
+description: One row per class after cancel/rebook duplicates are resolved.
+
+sql_from: "ducklake.marts.bookings_current"
+
+dimensions:
+  - name: booking_id
+    sql: ${TABLE}.booking_id
+    type: string
+    hidden: true
+
+  - name: class_id
+    sql: ${TABLE}.class__id
+    type: string
+    hidden: true
+
+  - name: class_name
+    sql: ${TABLE}.class__name
+    type: string
+
+  - name: class_type
+    sql: ${TABLE}.class__type
+    type: string
+
+  - name: class_started_at
+    sql: ${TABLE}.class__starts_at_local
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: day_of_week
+    sql: dayname(${TABLE}.class__starts_at_local)
+    type: string
+    label: Day of week
+
+  - name: day_of_week_num
+    sql: dayofweek(${TABLE}.class__starts_at_local)
+    type: number
+    label: Day of week number
+    hidden: true
+
+  - name: hour_of_day
+    sql: extract(hour from ${TABLE}.class__starts_at_local)
+    type: number
+    label: Hour of day
+
+  - name: is_weekend
+    sql: dayofweek(${TABLE}.class__starts_at_local) in (0, 6)
+    type: boolean
+    label: Weekend class
+
+  - name: booking_lead_hours
+    sql: date_diff('hour', ${TABLE}.created_at, ${TABLE}.class__starts_at)
+    type: number
+    label: Booking lead time (hours)
+
+  - name: coach_name
+    sql: ${TABLE}.class__coach__first_name
+    type: string
+
+  - name: studio_name
+    sql: ${TABLE}.class__studio__name
+    type: string
+
+  - name: city
+    sql: ${TABLE}.class__studio__address__city
+    type: string
+
+  - name: canceled
+    sql: ${TABLE}.canceled
+    type: boolean
+
+  - name: has_workout
+    sql: ${TABLE}.has_workout
+    type: boolean
+
+  - name: calories_burned
+    sql: ${TABLE}.workout__calories_burned
+    type: number
+    label: Calories burned
+    format: "#,##0"
+
+  - name: splat_points
+    sql: ${TABLE}.workout__splat_points
+    type: number
+    label: Splat points
+    format: "#,##0"
+
+  - name: steps
+    sql: ${TABLE}.workout__step_count
+    type: number
+    format: "#,##0"
+
+metrics:
+  class_count:
+    type: count
+    sql: ${TABLE}.booking_id
+    label: Classes
+    format: "#,##0"
+
+  completed_class_count:
+    type: count
+    sql: case when ${TABLE}.has_workout then ${TABLE}.booking_id end
+    label: Completed classes
+    format: "#,##0"
+
+  total_splat_points:
+    type: sum
+    sql: ${TABLE}.workout__splat_points
+    label: Total splat points
+    format: "#,##0"
+
+  total_calories:
+    type: sum
+    sql: ${TABLE}.workout__calories_burned
+    label: Total calories
+    format: "#,##0"
+
+  avg_splat_points:
+    type: average
+    sql: ${TABLE}.workout__splat_points
+    label: Avg splat points
+    format: "#,##0.0"
+
+  avg_calories:
+    type: average
+    sql: ${TABLE}.workout__calories_burned
+    label: Avg calories
+    format: "#,##0"
+
+  total_steps:
+    type: sum
+    sql: ${TABLE}.workout__step_count
+    label: Total steps
+    format: "#,##0"
+
+  avg_steps:
+    type: average
+    sql: ${TABLE}.workout__step_count
+    label: Avg steps
+    format: "#,##0"
+
+  avg_lead_hours:
+    type: average
+    sql: date_diff('hour', ${TABLE}.created_at, ${TABLE}.class__starts_at)
+    label: Avg booking lead (hours)
+    format: "#,##0.0"
+
+  cancellation_rate:
+    type: average
+    sql: case when ${TABLE}.canceled then 1.0 else 0.0 end
+    label: Cancellation rate
+    format: "0.0%"
+
+  late_cancel_count:
+    type: sum
+    sql: case when ${TABLE}.late_canceled then 1 else 0 end
+    label: Late cancellations
+    format: "#,##0"
+
+  weekend_class_count:
+    type: count
+    sql: case when dayofweek(${TABLE}.class__starts_at_local) in (0, 6) then ${TABLE}.booking_id end
+    label: Weekend classes
+    format: "#,##0"

@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Avg splat points
+    selectedField: performance_summaries_avg_splat_points
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: performance_summaries
+  filters: {}
+  limit: 1
+  metrics:
+    - performance_summaries_avg_splat_points
+  tableCalculations: []
+  sorts: []
+name: Avg splat points
+slug: avg-splat-points
+spaceSlug: otf
+tableName: performance_summaries
+version: 1

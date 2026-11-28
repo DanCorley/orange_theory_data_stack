@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Total calories
+    selectedField: performance_summaries_total_calories
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: performance_summaries
+  filters: {}
+  limit: 1
+  metrics:
+    - performance_summaries_total_calories
+  tableCalculations: []
+  sorts: []
+name: Total calories
+slug: total-calories
+spaceSlug: otf
+tableName: performance_summaries
+version: 1
