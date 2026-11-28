@@ -1,0 +1,113 @@
+config:
+  isDateZoomDisabled: false
+description: Where the effort goes during class.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Heart rate & zones
+slug: heart-rate-zones
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 4
+  properties:
+    chartSlug: orange-red-minutes-total
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: orange-red-minutes-total
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 0
+- h: 4
+  properties:
+    chartSlug: max-peak-hr
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: max-peak-hr
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 0
+- h: 4
+  properties:
+    chartSlug: avg-splat-points
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-splat-points
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 0
+- h: 9
+  properties:
+    chartSlug: minutes-by-zone
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: minutes-by-zone
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 4
+- h: 9
+  properties:
+    chartSlug: orange-red-minutes-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: orange-red-minutes-by-month
+  type: saved_chart
+  w: 24
+  x: 12
+  y: 4
+- h: 9
+  properties:
+    chartSlug: orange-red-percent-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: orange-red-percent-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 13
+- h: 9
+  properties:
+    chartSlug: avg-hr-percent-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-hr-percent-by-month
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 13
+- h: 10
+  properties:
+    chartSlug: top-zone-classes
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: top-zone-classes
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 22
+- h: 10
+  properties:
+    chartSlug: zone-minutes-by-class-type
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: zone-minutes-by-class-type
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 22
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

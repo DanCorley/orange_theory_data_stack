@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: zone_summary_class_started_at_month
+          yRef:
+            field: zone_summary_orange_red_minutes
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Month
+      yAxis:
+      - name: Minutes
+    layout:
+      showGridY: true
+      xField: zone_summary_class_started_at_month
+      yField:
+      - zone_summary_orange_red_minutes
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - zone_summary_class_started_at_month
+  exploreName: zone_summary
+  filters: {}
+  limit: 500
+  metrics:
+  - zone_summary_orange_red_minutes
+  sorts:
+  - descending: false
+    fieldId: zone_summary_class_started_at_month
+  tableCalculations: []
+name: Orange + red minutes by month
+slug: orange-red-minutes-by-month
+spaceSlug: otf
+tableName: zone_summary
+version: 1

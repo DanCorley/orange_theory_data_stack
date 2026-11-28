@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: benchmark_attempts_attempt_at_month
+          yRef:
+            field: benchmark_attempts_one_mile_seconds
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Month
+      yAxis:
+      - name: Seconds
+    layout:
+      showGridY: true
+      xField: benchmark_attempts_attempt_at_month
+      yField:
+      - benchmark_attempts_one_mile_seconds
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - benchmark_attempts_attempt_at_month
+  exploreName: benchmark_attempts
+  filters: {}
+  limit: 500
+  metrics:
+  - benchmark_attempts_one_mile_seconds
+  sorts:
+  - descending: false
+    fieldId: benchmark_attempts_attempt_at_month
+  tableCalculations: []
+name: 1 mile treadmill time
+slug: one-mile-trend
+spaceSlug: otf
+tableName: benchmark_attempts
+version: 1

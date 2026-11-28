@@ -1,0 +1,46 @@
+chartConfig:
+  config:
+    columns:
+      body_composition_bmi:
+        name: BMI
+      body_composition_bmr:
+        name: BMR
+      body_composition_body_fat_mass:
+        name: Fat mass
+      body_composition_body_fat_percent:
+        name: Body fat %
+      body_composition_lean_body_mass:
+        name: Lean mass
+      body_composition_skeletal_muscle_mass:
+        name: Skeletal muscle
+      body_composition_test_datetime:
+        name: Scan date
+      body_composition_weight:
+        name: Weight
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - body_composition_test_datetime
+  - body_composition_weight
+  - body_composition_body_fat_percent
+  - body_composition_lean_body_mass
+  - body_composition_body_fat_mass
+  - body_composition_skeletal_muscle_mass
+  - body_composition_bmi
+  - body_composition_bmr
+  exploreName: body_composition
+  filters: {}
+  limit: 50
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: body_composition_test_datetime
+  tableCalculations: []
+name: Body composition scans
+slug: body-composition-scans
+spaceSlug: otf
+tableName: body_composition
+version: 1

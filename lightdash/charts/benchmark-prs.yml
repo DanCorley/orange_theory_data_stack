@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    columns:
+      benchmark_prs_best_record:
+        name: Best
+      benchmark_prs_challenge_name:
+        name: Benchmark
+      benchmark_prs_equipment_name:
+        name: Equipment
+      benchmark_prs_last_record:
+        name: Latest
+      benchmark_prs_metric_title:
+        name: Metric
+      benchmark_prs_previous_record:
+        name: Previous
+      benchmark_prs_unit:
+        name: Unit
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - benchmark_prs_challenge_name
+  - benchmark_prs_equipment_name
+  - benchmark_prs_metric_title
+  - benchmark_prs_best_record
+  - benchmark_prs_last_record
+  - benchmark_prs_previous_record
+  - benchmark_prs_unit
+  exploreName: benchmark_prs
+  filters: {}
+  limit: 20
+  metrics: []
+  sorts:
+  - descending: false
+    fieldId: benchmark_prs_equipment_name
+  - descending: false
+    fieldId: benchmark_prs_challenge_name
+  tableCalculations: []
+name: Benchmark PRs
+slug: benchmark-prs
+spaceSlug: otf
+tableName: benchmark_prs
+version: 1

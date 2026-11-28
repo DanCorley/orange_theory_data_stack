@@ -1,0 +1,28 @@
+chartConfig:
+  config:
+    columns:
+      bookings_current_class_count:
+        name: Classes
+      bookings_current_day_of_week:
+        name: Day
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_day_of_week
+  exploreName: bookings_current
+  filters: {}
+  limit: 10
+  metrics:
+  - bookings_current_class_count
+  sorts:
+  - descending: true
+    fieldId: bookings_current_class_count
+  tableCalculations: []
+name: Classes by day of week
+slug: classes-by-day-of-week
+spaceSlug: otf
+tableName: bookings_current
+version: 1

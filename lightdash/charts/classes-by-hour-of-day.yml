@@ -1,0 +1,38 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: bookings_current_hour_of_day
+          yRef:
+            field: bookings_current_class_count
+        type: bar
+      xAxis:
+      - name: Hour
+      yAxis:
+      - name: Classes
+    layout:
+      showGridY: true
+      xField: bookings_current_hour_of_day
+      yField:
+      - bookings_current_class_count
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_hour_of_day
+  exploreName: bookings_current
+  filters: {}
+  limit: 24
+  metrics:
+  - bookings_current_class_count
+  sorts:
+  - descending: false
+    fieldId: bookings_current_hour_of_day
+  tableCalculations: []
+name: Classes by hour of day
+slug: classes-by-hour-of-day
+spaceSlug: otf
+tableName: bookings_current
+version: 1

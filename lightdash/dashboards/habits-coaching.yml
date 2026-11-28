@@ -1,0 +1,102 @@
+config:
+  isDateZoomDisabled: false
+description: When, where, and with whom the training happens.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Habits & coaching
+slug: habits-coaching
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 8
+  properties:
+    chartSlug: classes-by-day-of-week
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: classes-by-day-of-week
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 0
+- h: 8
+  properties:
+    chartSlug: classes-by-hour-of-day
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: classes-by-hour-of-day
+  type: saved_chart
+  w: 24
+  x: 12
+  y: 0
+- h: 10
+  properties:
+    chartSlug: coach-leaderboard
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: coach-leaderboard
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartSlug: studio-mix
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: studio-mix
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 8
+- h: 9
+  properties:
+    chartSlug: class-type-mix
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: class-type-mix
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 18
+- h: 4
+  properties:
+    chartSlug: avg-booking-lead-time
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-booking-lead-time
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 18
+- h: 4
+  properties:
+    chartSlug: cancellation-rate
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: cancellation-rate
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 18
+- h: 10
+  properties:
+    chartSlug: recent-classes
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: recent-classes
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 27
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

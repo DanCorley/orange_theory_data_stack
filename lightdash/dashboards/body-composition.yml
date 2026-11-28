@@ -1,0 +1,80 @@
+config:
+  isDateZoomDisabled: false
+description: InBody scan trends and changes since the first scan.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Body composition
+slug: body-composition
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 9
+  properties:
+    chartSlug: weight-over-time
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: weight-over-time
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 0
+- h: 9
+  properties:
+    chartSlug: body-fat-percent-over-time
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: body-fat-percent-over-time
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 0
+- h: 9
+  properties:
+    chartSlug: lean-mass-over-time
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: lean-mass-over-time
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartSlug: bmi-over-time
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: bmi-over-time
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 9
+- h: 10
+  properties:
+    chartSlug: body-composition-scans
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: body-composition-scans
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 18
+- h: 6
+  properties:
+    chartSlug: body-composition-change
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: body-composition-change
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 28
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

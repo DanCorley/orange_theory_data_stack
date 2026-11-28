@@ -97,6 +97,12 @@ init-minio.sh            creates the local MinIO bucket
 ## Dashboards
 
 - `orange-theory-overview` — starter overview
+- `training-load` — volume, intensity, and consistency
+- `habits-coaching` — days, times, coaches, studios, and booking habits
+- `heart-rate-zones` — time in zone and heart-rate trends
+- `body-composition` — InBody scan trends and changes
+- `benchmarks-challenges` — benchmark PRs, attempts, and challenge results
+- `class-replay` — average heart-rate and equipment curves by minute of class
 
 ## Notes
 

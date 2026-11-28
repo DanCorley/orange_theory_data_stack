@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Orange + red minutes
+    selectedField: zone_summary_orange_red_minutes
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: zone_summary
+  filters: {}
+  limit: 1
+  metrics:
+  - zone_summary_orange_red_minutes
+  sorts: []
+  tableCalculations: []
+name: Orange + red minutes
+slug: orange-red-minutes-total
+spaceSlug: otf
+tableName: zone_summary
+version: 1

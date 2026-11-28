@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    columns:
+      telemetry_minutes_calories:
+        name: Calories
+      telemetry_minutes_class_name:
+        name: Class
+      telemetry_minutes_class_started_at:
+        name: Date
+      telemetry_minutes_coach_name:
+        name: Coach
+      telemetry_minutes_max_hr:
+        name: Max HR
+      telemetry_minutes_splats:
+        name: Splats
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - telemetry_minutes_class_started_at
+  - telemetry_minutes_class_name
+  - telemetry_minutes_coach_name
+  exploreName: telemetry_minutes
+  filters: {}
+  limit: 50
+  metrics:
+  - telemetry_minutes_max_hr
+  - telemetry_minutes_splats
+  - telemetry_minutes_calories
+  sorts:
+  - descending: true
+    fieldId: telemetry_minutes_class_started_at
+  tableCalculations: []
+name: Class replay summary
+slug: class-replay-summary
+spaceSlug: otf
+tableName: telemetry_minutes
+version: 1

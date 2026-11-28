@@ -1,0 +1,34 @@
+chartConfig:
+  config:
+    columns:
+      zone_summary_class_name:
+        name: Class
+      zone_summary_class_started_at:
+        name: Date
+      zone_summary_coach_name:
+        name: Coach
+      zone_summary_orange_red_minutes:
+        name: Orange + red minutes
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - zone_summary_class_started_at
+  - zone_summary_class_name
+  - zone_summary_coach_name
+  exploreName: zone_summary
+  filters: {}
+  limit: 10
+  metrics:
+  - zone_summary_orange_red_minutes
+  sorts:
+  - descending: true
+    fieldId: zone_summary_orange_red_minutes
+  tableCalculations: []
+name: Top classes by orange + red minutes
+slug: top-zone-classes
+spaceSlug: otf
+tableName: zone_summary
+version: 1

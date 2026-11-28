@@ -1,0 +1,98 @@
+type: model
+name: telemetry_minutes
+label: Class replay
+description: Per-class, per-minute heart-rate and equipment telemetry.
+
+sql_from: "ducklake.marts.telemetry_minutes"
+
+dimensions:
+  - name: class_history_uuid
+    sql: ${TABLE}.class_history_uuid
+    type: string
+    hidden: true
+
+  - name: class_started_at
+    sql: ${TABLE}.class_started_at
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: class_name
+    sql: ${TABLE}.class_name
+    type: string
+
+  - name: class_type
+    sql: ${TABLE}.class_type
+    type: string
+
+  - name: coach_name
+    sql: ${TABLE}.coach_name
+    type: string
+
+  - name: studio_name
+    sql: ${TABLE}.studio_name
+    type: string
+
+  - name: minute_of_class
+    sql: ${TABLE}.minute_of_class
+    type: number
+    label: Minute of class
+
+metrics:
+  avg_hr:
+    type: average
+    sql: ${TABLE}.avg_hr
+    label: Avg heart rate
+    format: "#,##0"
+
+  max_hr:
+    type: max
+    sql: ${TABLE}.max_hr
+    label: Max heart rate
+    format: "#,##0"
+
+  avg_tread_speed:
+    type: average
+    sql: ${TABLE}.avg_tread_speed
+    label: Avg tread speed
+    format: "#,##0.0"
+
+  avg_tread_incline:
+    type: average
+    sql: ${TABLE}.avg_tread_incline
+    label: Avg tread incline
+    format: "#,##0.0"
+
+  max_tread_distance:
+    type: max
+    sql: ${TABLE}.max_tread_distance
+    label: Tread distance
+    format: "#,##0"
+
+  avg_row_speed:
+    type: average
+    sql: ${TABLE}.avg_row_speed
+    label: Avg row speed
+    format: "#,##0.0"
+
+  max_row_distance:
+    type: max
+    sql: ${TABLE}.max_row_distance
+    label: Row distance
+    format: "#,##0"
+
+  splats:
+    type: max
+    sql: ${TABLE}.splats
+    label: Splat points
+    format: "#,##0"
+
+  calories:
+    type: max
+    sql: ${TABLE}.calories
+    label: Calories
+    format: "#,##0"
