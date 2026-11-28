@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: bookings_current_class_started_at_month
+          yRef:
+            field: bookings_current_avg_calories
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Month
+      yAxis:
+      - name: Calories
+    layout:
+      showGridY: true
+      xField: bookings_current_class_started_at_month
+      yField:
+      - bookings_current_avg_calories
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_class_started_at_month
+  exploreName: bookings_current
+  filters: {}
+  limit: 500
+  metrics:
+  - bookings_current_avg_calories
+  sorts:
+  - descending: false
+    fieldId: bookings_current_class_started_at_month
+  tableCalculations: []
+name: Avg calories by month
+slug: avg-calories-by-month
+spaceSlug: otf
+tableName: bookings_current
+version: 1

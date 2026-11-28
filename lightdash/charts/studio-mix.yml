@@ -1,0 +1,31 @@
+chartConfig:
+  config:
+    columns:
+      bookings_current_city:
+        name: City
+      bookings_current_class_count:
+        name: Classes
+      bookings_current_studio_name:
+        name: Studio
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_studio_name
+  - bookings_current_city
+  exploreName: bookings_current
+  filters: {}
+  limit: 30
+  metrics:
+  - bookings_current_class_count
+  sorts:
+  - descending: true
+    fieldId: bookings_current_class_count
+  tableCalculations: []
+name: Studio mix
+slug: studio-mix
+spaceSlug: otf
+tableName: bookings_current
+version: 1

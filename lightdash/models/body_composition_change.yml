@@ -1,0 +1,47 @@
+type: model
+name: body_composition_change
+label: Body composition change
+description: Change from the first to the latest InBody scan.
+
+sql_from: "ducklake.marts.body_composition_change"
+
+dimensions:
+  - name: last_scan_at
+    sql: ${TABLE}.last_scan_at
+    type: timestamp
+
+  - name: weight_change
+    sql: ${TABLE}.weight_change
+    type: number
+    label: Weight change
+    format: "#,##0.0"
+
+  - name: body_fat_percent_change
+    sql: ${TABLE}.body_fat_percent_change
+    type: number
+    label: Body fat % change
+    format: "#,##0.0"
+
+  - name: lean_body_mass_change
+    sql: ${TABLE}.lean_body_mass_change
+    type: number
+    label: Lean mass change
+    format: "#,##0.0"
+
+  - name: skeletal_muscle_mass_change
+    sql: ${TABLE}.skeletal_muscle_mass_change
+    type: number
+    label: Skeletal muscle change
+    format: "#,##0.0"
+
+  - name: body_fat_mass_change
+    sql: ${TABLE}.body_fat_mass_change
+    type: number
+    label: Body fat mass change
+    format: "#,##0.0"
+
+  - name: bmi_change
+    sql: ${TABLE}.bmi_change
+    type: number
+    label: BMI change
+    format: "#,##0.0"

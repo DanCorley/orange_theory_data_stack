@@ -1,0 +1,73 @@
+type: model
+name: challenge_history
+label: Challenge history
+description: Challenge participation and results.
+
+sql_from: "ducklake.marts.challenge_history"
+
+dimensions:
+  - name: challenge_name
+    sql: ${TABLE}.challenge_name
+    type: string
+
+  - name: equipment_name
+    sql: ${TABLE}.equipment_name
+    type: string
+
+  - name: metric_title
+    sql: ${TABLE}.metric_title
+    type: string
+
+  - name: entry_type
+    sql: ${TABLE}.entry_type
+    type: string
+
+  - name: unit
+    sql: ${TABLE}.unit
+    type: string
+
+  - name: best_record
+    sql: ${TABLE}.best_record
+    type: string
+
+  - name: last_record
+    sql: ${TABLE}.last_record
+    type: string
+
+  - name: previous_record
+    sql: ${TABLE}.previous_record
+    type: string
+
+  - name: goal
+    sql: ${TABLE}.goal
+    type: number
+    format: "#,##0"
+
+  - name: goal_period
+    sql: ${TABLE}.goal_period
+    type: string
+
+  - name: overall_goal
+    sql: ${TABLE}.overall_goal
+    type: number
+    format: "#,##0"
+
+  - name: overall_goal_period
+    sql: ${TABLE}.overall_goal_period
+    type: string
+
+  - name: start_date
+    sql: ${TABLE}.start_date
+    type: timestamp
+
+  - name: end_date
+    sql: ${TABLE}.end_date
+    type: timestamp
+
+  - name: total_result
+    sql: ${TABLE}.total_result
+    type: string
+
+  - name: is_finished
+    sql: ${TABLE}.is_finished
+    type: boolean

@@ -1,0 +1,42 @@
+type: model
+name: benchmark_prs
+label: Benchmark PRs
+description: Best, latest, and previous result per benchmark.
+
+sql_from: "ducklake.marts.benchmark_prs"
+
+dimensions:
+  - name: challenge_name
+    sql: ${TABLE}.challenge_name
+    type: string
+
+  - name: equipment_name
+    sql: ${TABLE}.equipment_name
+    type: string
+
+  - name: metric_title
+    sql: ${TABLE}.metric_title
+    type: string
+
+  - name: entry_type
+    sql: ${TABLE}.entry_type
+    type: string
+
+  - name: unit
+    sql: ${TABLE}.unit
+    type: string
+
+  - name: best_record
+    sql: ${TABLE}.best_record
+    type: string
+    label: Best
+
+  - name: last_record
+    sql: ${TABLE}.last_record
+    type: string
+    label: Latest
+
+  - name: previous_record
+    sql: ${TABLE}.previous_record
+    type: string
+    label: Previous

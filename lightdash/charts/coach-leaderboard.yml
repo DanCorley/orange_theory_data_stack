@@ -1,0 +1,34 @@
+chartConfig:
+  config:
+    columns:
+      bookings_current_avg_calories:
+        name: Avg calories
+      bookings_current_avg_splat_points:
+        name: Avg splats
+      bookings_current_class_count:
+        name: Classes
+      bookings_current_coach_name:
+        name: Coach
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_coach_name
+  exploreName: bookings_current
+  filters: {}
+  limit: 20
+  metrics:
+  - bookings_current_class_count
+  - bookings_current_avg_splat_points
+  - bookings_current_avg_calories
+  sorts:
+  - descending: true
+    fieldId: bookings_current_class_count
+  tableCalculations: []
+name: Coach leaderboard
+slug: coach-leaderboard
+spaceSlug: otf
+tableName: bookings_current
+version: 1

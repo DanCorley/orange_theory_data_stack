@@ -1,0 +1,69 @@
+config:
+  isDateZoomDisabled: false
+description: Average heart-rate and equipment curves by minute of class.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Class replay
+slug: class-replay
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 9
+  properties:
+    chartSlug: avg-hr-by-minute
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-hr-by-minute
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 0
+- h: 9
+  properties:
+    chartSlug: avg-tread-speed-by-minute
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-tread-speed-by-minute
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 0
+- h: 9
+  properties:
+    chartSlug: avg-tread-incline-by-minute
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-tread-incline-by-minute
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartSlug: avg-row-speed-by-minute
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-row-speed-by-minute
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 9
+- h: 10
+  properties:
+    chartSlug: class-replay-summary
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: class-replay-summary
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 18
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

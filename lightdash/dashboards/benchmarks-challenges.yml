@@ -1,0 +1,80 @@
+config:
+  isDateZoomDisabled: false
+description: Benchmark PRs, attempt history, and challenge results.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Benchmarks & challenges
+slug: benchmarks-challenges
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 10
+  properties:
+    chartSlug: benchmark-prs
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: benchmark-prs
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 0
+- h: 9
+  properties:
+    chartSlug: one-mile-trend
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: one-mile-trend
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartSlug: 500m-row-trend
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: 500m-row-trend
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 10
+- h: 10
+  properties:
+    chartSlug: 12min-tread-trend
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: 12min-tread-trend
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 19
+- h: 10
+  properties:
+    chartSlug: benchmark-history
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: benchmark-history
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 19
+- h: 10
+  properties:
+    chartSlug: challenge-history
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: challenge-history
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 29
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

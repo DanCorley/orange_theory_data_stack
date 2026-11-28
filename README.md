@@ -127,8 +127,9 @@ deploys the current YAML. It is safe to run again. The older
 `make lightdash-bootstrap` name is an alias for the same thing.
 
 The project uses native Lightdash YAML (no dbt dependency) over the
-`ducklake.marts.*` views. The starter dashboard is `orange-theory-overview`.
-Run `make help` to see the short command list.
+`ducklake.marts.*` views. Dashboards cover training load, habits and coaching,
+heart-rate zones, body composition, benchmarks and challenges, and class
+replay. Run `make help` to see the short command list.
 
 ## Development
 

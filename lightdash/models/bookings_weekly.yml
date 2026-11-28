@@ -1,0 +1,58 @@
+type: model
+name: bookings_weekly
+label: Weekly training
+description: Weekly class and performance totals.
+
+sql_from: "ducklake.marts.bookings_weekly"
+
+dimensions:
+  - name: week_start
+    sql: ${TABLE}.week_start
+    type: timestamp
+    time_intervals:
+      - WEEK
+      - MONTH
+      - YEAR
+
+metrics:
+  class_count:
+    type: sum
+    sql: ${TABLE}.classes
+    label: Classes
+    format: "#,##0"
+
+  completed_class_count:
+    type: sum
+    sql: ${TABLE}.completed_classes
+    label: Completed classes
+    format: "#,##0"
+
+  total_splat_points:
+    type: sum
+    sql: ${TABLE}.splat_points
+    label: Total splat points
+    format: "#,##0"
+
+  avg_splat_points:
+    type: average
+    sql: ${TABLE}.avg_splat_points
+    label: Avg splat points
+    format: "#,##0.0"
+
+  total_calories:
+    type: sum
+    sql: ${TABLE}.calories
+    label: Total calories
+    format: "#,##0"
+
+  avg_calories:
+    type: average
+    sql: ${TABLE}.avg_calories
+    label: Avg calories
+    format: "#,##0"
+
+  rolling_4w_avg_splat_points:
+    type: average
+    sql: ${TABLE}.rolling_4w_avg_splat_points
+    label: 4-week avg splat points
+    format: "#,##0.0"

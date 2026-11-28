@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: telemetry_minutes_minute_of_class
+          yRef:
+            field: telemetry_minutes_avg_tread_speed
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Minute of class
+      yAxis:
+      - name: Tread speed
+    layout:
+      showGridY: true
+      xField: telemetry_minutes_minute_of_class
+      yField:
+      - telemetry_minutes_avg_tread_speed
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - telemetry_minutes_minute_of_class
+  exploreName: telemetry_minutes
+  filters: {}
+  limit: 500
+  metrics:
+  - telemetry_minutes_avg_tread_speed
+  sorts:
+  - descending: false
+    fieldId: telemetry_minutes_minute_of_class
+  tableCalculations: []
+name: Average tread speed by minute
+slug: avg-tread-speed-by-minute
+spaceSlug: otf
+tableName: telemetry_minutes
+version: 1

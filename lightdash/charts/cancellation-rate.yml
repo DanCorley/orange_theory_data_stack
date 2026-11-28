@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Cancellation rate
+    selectedField: bookings_current_cancellation_rate
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: bookings_current
+  filters: {}
+  limit: 1
+  metrics:
+  - bookings_current_cancellation_rate
+  sorts: []
+  tableCalculations: []
+name: Cancellation rate
+slug: cancellation-rate
+spaceSlug: otf
+tableName: bookings_current
+version: 1

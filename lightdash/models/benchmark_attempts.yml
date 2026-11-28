@@ -1,0 +1,156 @@
+type: model
+name: benchmark_attempts
+label: Benchmark attempts
+description: Individual benchmark attempts over time.
+
+sql_from: "ducklake.marts.benchmark_attempts"
+
+dimensions:
+  - name: challenge_name
+    sql: ${TABLE}.challenge_name
+    type: string
+
+  - name: equipment_name
+    sql: ${TABLE}.equipment_name
+    type: string
+
+  - name: metric_title
+    sql: ${TABLE}.metric_title
+    type: string
+
+  - name: entry_type
+    sql: ${TABLE}.entry_type
+    type: string
+
+  - name: unit
+    sql: ${TABLE}.unit
+    type: string
+
+  - name: best_record
+    sql: ${TABLE}.best_record
+    type: string
+
+  - name: last_record
+    sql: ${TABLE}.last_record
+    type: string
+
+  - name: previous_record
+    sql: ${TABLE}.previous_record
+    type: string
+
+  - name: total_result
+    sql: ${TABLE}.total_result
+    type: string
+
+  - name: is_finished
+    sql: ${TABLE}.is_finished
+    type: boolean
+
+  - name: attempt_result
+    sql: ${TABLE}.attempt_result
+    type: string
+    label: Result
+
+  - name: attempt_at
+    sql: ${TABLE}.attempt_at
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: class_time
+    sql: ${TABLE}.class_time
+    type: timestamp
+
+  - name: class_name
+    sql: ${TABLE}.class_name
+    type: string
+
+  - name: coach_name
+    sql: ${TABLE}.coach_name
+    type: string
+
+  - name: weight_lbs
+    sql: ${TABLE}.weight_lbs
+    type: number
+    label: Weight (lbs)
+    format: "#,##0"
+
+  - name: result_value
+    sql: ${TABLE}.result_value
+    type: number
+    label: Result value
+
+  - name: result_unit
+    sql: ${TABLE}.result_unit
+    type: string
+
+metrics:
+  attempt_count:
+    type: count
+    sql: ${TABLE}.attempt_id
+    label: Attempts
+    format: "#,##0"
+
+  min_result_value:
+    type: min
+    sql: ${TABLE}.result_value
+    label: Best result value
+    format: "#,##0.00"
+
+  max_result_value:
+    type: max
+    sql: ${TABLE}.result_value
+    label: Max result value
+    format: "#,##0.00"
+
+  one_mile_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '1 MILE Treadmill' then ${TABLE}.result_value end
+    label: 1 mile time (seconds)
+    format: "#,##0.00"
+
+  quarter_mile_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '0.25 MILE Treadmill' then ${TABLE}.result_value end
+    label: 0.25 mile time (seconds)
+    format: "#,##0.00"
+
+  twelve_min_tread_distance:
+    type: max
+    sql: case when ${TABLE}.challenge_name = '12 MIN Treadmill' then ${TABLE}.result_value end
+    label: 12 min distance (km)
+    format: "#,##0.00"
+
+  row_200m_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '200 METER Row' then ${TABLE}.result_value end
+    label: 200m row (seconds)
+    format: "#,##0.00"
+
+  row_500m_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '500 METER Row' then ${TABLE}.result_value end
+    label: 500m row (seconds)
+    format: "#,##0.00"
+
+  row_1000m_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '1000 METER Row' then ${TABLE}.result_value end
+    label: 1000m row (seconds)
+    format: "#,##0.00"
+
+  row_2000m_seconds:
+    type: min
+    sql: case when ${TABLE}.challenge_name = '2000 METER Row' then ${TABLE}.result_value end
+    label: 2000m row (seconds)
+    format: "#,##0.00"
+
+  row_14min_distance:
+    type: max
+    sql: case when ${TABLE}.challenge_name = '14 MIN Row' then ${TABLE}.result_value end
+    label: 14 min row distance (m)
+    format: "#,##0.00"

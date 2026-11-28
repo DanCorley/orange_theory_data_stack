@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Avg booking lead (hours)
+    selectedField: bookings_current_avg_lead_hours
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: bookings_current
+  filters: {}
+  limit: 1
+  metrics:
+  - bookings_current_avg_lead_hours
+  sorts: []
+  tableCalculations: []
+name: Avg booking lead time
+slug: avg-booking-lead-time
+spaceSlug: otf
+tableName: bookings_current
+version: 1

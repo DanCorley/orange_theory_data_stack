@@ -1,0 +1,124 @@
+config:
+  isDateZoomDisabled: false
+description: Volume, intensity, and consistency over time.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Training load
+slug: training-load
+spaceSlug: otf
+tabs: []
+tiles:
+- h: 4
+  properties:
+    chartSlug: completed-classes
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: completed-classes
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 0
+- h: 4
+  properties:
+    chartSlug: total-splat-points
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: total-splat-points
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 0
+- h: 4
+  properties:
+    chartSlug: total-calories
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: total-calories
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 0
+- h: 4
+  properties:
+    chartSlug: avg-splat-points
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-splat-points
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 0
+- h: 9
+  properties:
+    chartSlug: classes-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: classes-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 4
+- h: 9
+  properties:
+    chartSlug: splat-points-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: splat-points-by-month
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 4
+- h: 9
+  properties:
+    chartSlug: avg-calories-by-month
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: avg-calories-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 13
+- h: 9
+  properties:
+    chartSlug: rolling-splat-points
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: rolling-splat-points
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 13
+- h: 8
+  properties:
+    chartSlug: weekly-classes
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: weekly-classes
+  type: saved_chart
+  w: 24
+  x: 0
+  y: 22
+- h: 8
+  properties:
+    chartSlug: cancellation-rate
+    hideTitle: false
+    title: ''
+  tabUuid: null
+  tileSlug: cancellation-rate
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 22
+updatedAt: '2026-11-27T00:00:00.000Z'
+version: 1

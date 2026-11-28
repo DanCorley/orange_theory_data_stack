@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: body_composition_test_datetime
+          yRef:
+            field: body_composition_avg_body_fat_percent
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Scan date
+      yAxis:
+      - name: Body fat %
+    layout:
+      showGridY: true
+      xField: body_composition_test_datetime
+      yField:
+      - body_composition_avg_body_fat_percent
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - body_composition_test_datetime
+  exploreName: body_composition
+  filters: {}
+  limit: 500
+  metrics:
+  - body_composition_avg_body_fat_percent
+  sorts:
+  - descending: false
+    fieldId: body_composition_test_datetime
+  tableCalculations: []
+name: Body fat % over time
+slug: body-fat-percent-over-time
+spaceSlug: otf
+tableName: body_composition
+version: 1

@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: performance_summaries_class_started_at_month
+          yRef:
+            field: performance_summaries_avg_heart_rate_percent
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Month
+      yAxis:
+      - name: Heart rate %
+    layout:
+      showGridY: true
+      xField: performance_summaries_class_started_at_month
+      yField:
+      - performance_summaries_avg_heart_rate_percent
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - performance_summaries_class_started_at_month
+  exploreName: performance_summaries
+  filters: {}
+  limit: 500
+  metrics:
+  - performance_summaries_avg_heart_rate_percent
+  sorts:
+  - descending: false
+    fieldId: performance_summaries_class_started_at_month
+  tableCalculations: []
+name: Avg heart rate % by month
+slug: avg-hr-percent-by-month
+spaceSlug: otf
+tableName: performance_summaries
+version: 1

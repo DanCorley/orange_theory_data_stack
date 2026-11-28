@@ -1,0 +1,24 @@
+chartConfig:
+  config:
+    groupFieldIds:
+    - bookings_current_class_type
+    metricId: bookings_current_class_count
+  type: pie
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_current_class_type
+  exploreName: bookings_current
+  filters: {}
+  limit: 20
+  metrics:
+  - bookings_current_class_count
+  sorts:
+  - descending: true
+    fieldId: bookings_current_class_count
+  tableCalculations: []
+name: Class type mix
+slug: class-type-mix
+spaceSlug: otf
+tableName: bookings_current
+version: 1

@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: telemetry_minutes_minute_of_class
+          yRef:
+            field: telemetry_minutes_avg_tread_incline
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Minute of class
+      yAxis:
+      - name: Tread incline
+    layout:
+      showGridY: true
+      xField: telemetry_minutes_minute_of_class
+      yField:
+      - telemetry_minutes_avg_tread_incline
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - telemetry_minutes_minute_of_class
+  exploreName: telemetry_minutes
+  filters: {}
+  limit: 500
+  metrics:
+  - telemetry_minutes_avg_tread_incline
+  sorts:
+  - descending: false
+    fieldId: telemetry_minutes_minute_of_class
+  tableCalculations: []
+name: Average tread incline by minute
+slug: avg-tread-incline-by-minute
+spaceSlug: otf
+tableName: telemetry_minutes
+version: 1

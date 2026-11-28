@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+      - encode:
+          xRef:
+            field: bookings_weekly_week_start_week
+          yRef:
+            field: bookings_weekly_rolling_4w_avg_splat_points
+        showSymbol: true
+        smooth: true
+        type: line
+      xAxis:
+      - name: Week
+      yAxis:
+      - name: Splat points
+    layout:
+      showGridY: true
+      xField: bookings_weekly_week_start_week
+      yField:
+      - bookings_weekly_rolling_4w_avg_splat_points
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+  - bookings_weekly_week_start_week
+  exploreName: bookings_weekly
+  filters: {}
+  limit: 500
+  metrics:
+  - bookings_weekly_rolling_4w_avg_splat_points
+  sorts:
+  - descending: false
+    fieldId: bookings_weekly_week_start_week
+  tableCalculations: []
+name: 4-week rolling splat points
+slug: rolling-splat-points
+spaceSlug: otf
+tableName: bookings_weekly
+version: 1

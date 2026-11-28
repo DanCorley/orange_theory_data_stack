@@ -1,0 +1,33 @@
+chartConfig:
+  config:
+    columns:
+      zone_summary_class_type:
+        name: Class type
+      zone_summary_total_minutes:
+        name: Minutes
+      zone_summary_zone:
+        name: Zone
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - zone_summary_class_type
+  - zone_summary_zone
+  exploreName: zone_summary
+  filters: {}
+  limit: 100
+  metrics:
+  - zone_summary_total_minutes
+  sorts:
+  - descending: false
+    fieldId: zone_summary_class_type
+  - descending: false
+    fieldId: zone_summary_zone
+  tableCalculations: []
+name: Zone minutes by class type
+slug: zone-minutes-by-class-type
+spaceSlug: otf
+tableName: zone_summary
+version: 1

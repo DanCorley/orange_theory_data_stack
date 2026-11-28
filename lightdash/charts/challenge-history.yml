@@ -1,0 +1,49 @@
+chartConfig:
+  config:
+    columns:
+      challenge_history_best_record:
+        name: Best
+      challenge_history_challenge_name:
+        name: Challenge
+      challenge_history_end_date:
+        name: End
+      challenge_history_equipment_name:
+        name: Equipment
+      challenge_history_goal:
+        name: Goal
+      challenge_history_is_finished:
+        name: Finished
+      challenge_history_metric_title:
+        name: Metric
+      challenge_history_start_date:
+        name: Start
+      challenge_history_total_result:
+        name: Result
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - challenge_history_challenge_name
+  - challenge_history_equipment_name
+  - challenge_history_metric_title
+  - challenge_history_start_date
+  - challenge_history_end_date
+  - challenge_history_total_result
+  - challenge_history_best_record
+  - challenge_history_goal
+  - challenge_history_is_finished
+  exploreName: challenge_history
+  filters: {}
+  limit: 50
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: challenge_history_start_date
+  tableCalculations: []
+name: Challenge history
+slug: challenge-history
+spaceSlug: otf
+tableName: challenge_history
+version: 1

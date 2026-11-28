@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Peak heart rate
+    selectedField: performance_summaries_max_peak_hr
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: performance_summaries
+  filters: {}
+  limit: 1
+  metrics:
+  - performance_summaries_max_peak_hr
+  sorts: []
+  tableCalculations: []
+name: Max peak heart rate
+slug: max-peak-hr
+spaceSlug: otf
+tableName: performance_summaries
+version: 1

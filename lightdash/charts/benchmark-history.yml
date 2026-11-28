@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    columns:
+      benchmark_attempts_attempt_at:
+        name: Date
+      benchmark_attempts_attempt_result:
+        name: Result
+      benchmark_attempts_challenge_name:
+        name: Benchmark
+      benchmark_attempts_class_name:
+        name: Class
+      benchmark_attempts_coach_name:
+        name: Coach
+      benchmark_attempts_equipment_name:
+        name: Equipment
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - benchmark_attempts_attempt_at
+  - benchmark_attempts_challenge_name
+  - benchmark_attempts_equipment_name
+  - benchmark_attempts_attempt_result
+  - benchmark_attempts_class_name
+  - benchmark_attempts_coach_name
+  exploreName: benchmark_attempts
+  filters: {}
+  limit: 50
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: benchmark_attempts_attempt_at
+  tableCalculations: []
+name: Benchmark history
+slug: benchmark-history
+spaceSlug: otf
+tableName: benchmark_attempts
+version: 1

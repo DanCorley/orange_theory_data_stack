@@ -1,0 +1,41 @@
+chartConfig:
+  config:
+    columns:
+      body_composition_change_bmi_change:
+        name: BMI
+      body_composition_change_body_fat_mass_change:
+        name: Fat mass
+      body_composition_change_body_fat_percent_change:
+        name: Body fat %
+      body_composition_change_last_scan_at:
+        name: Latest scan
+      body_composition_change_lean_body_mass_change:
+        name: Lean mass
+      body_composition_change_skeletal_muscle_mass_change:
+        name: Skeletal muscle
+      body_composition_change_weight_change:
+        name: Weight
+    hideRowNumbers: true
+    showColumnCalculation: false
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+  - body_composition_change_last_scan_at
+  - body_composition_change_weight_change
+  - body_composition_change_body_fat_percent_change
+  - body_composition_change_lean_body_mass_change
+  - body_composition_change_skeletal_muscle_mass_change
+  - body_composition_change_body_fat_mass_change
+  - body_composition_change_bmi_change
+  exploreName: body_composition_change
+  filters: {}
+  limit: 1
+  metrics: []
+  sorts: []
+  tableCalculations: []
+name: Change since first scan
+slug: body-composition-change
+spaceSlug: otf
+tableName: body_composition_change
+version: 1
