@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: sqlfluff-lint
+        name: sqlfluff lint
+        entry: scripts/lint_sql.sh
+        language: system
+        files: '\.sql$'
+        pass_filenames: false
+      - id: dbt-parse
+        name: dbt parse
+        entry: .venv/bin/dbt parse --project-dir duck_dbt --profiles-dir duck_dbt
+        language: system
+        files: '(\.sql$|\.yml$|dbt_project\.yml)'
+        pass_filenames: false

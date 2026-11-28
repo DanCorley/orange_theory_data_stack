@@ -87,6 +87,16 @@ this is acceptable.
 `--full-refresh` drops the raw tables and reloads them, starting bookings from
 January 1 of the current year.
 
+## Development
+
+- `make full-refresh` drops and reloads the raw tables.
+- `make lint` runs SQLFluff against the dbt project.
+- `make format` runs Ruff over the Python code.
+- `make test` runs the Python unit tests.
+- `make precommit` runs the full pre-commit suite.
+- `make compact` compacts DuckLake files and expires old snapshots.
+- Install the hooks once with `.venv/bin/pre-commit install`.
+
 ## Changing the loader format
 
 dlt is the extraction backbone, so exporting to another format is a destination

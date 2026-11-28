@@ -14,6 +14,10 @@ exclude_rules =
   L032,
   CV11
 
+[sqlfluff:templater:dbt]
+project_dir = duck_dbt
+profiles_dir = duck_dbt
+
 
 [sqlfluff:indentation]
 tab_space_size = 2
