@@ -1,0 +1,6 @@
+-r requirements.txt
+pip-tools==7.7.0
+pre-commit==4.7.0
+pytest==9.2.0
+ruff==0.17.6
+sqlfluff-templater-dbt==3.3.1

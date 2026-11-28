@@ -1,22 +1,25 @@
-anchors: #https://www.educative.io/blog/advanced-yaml-syntax-cheatsheet#anchors
+anchors: #https://docs.getdbt.com/reference/resource-properties/data-tests#anchors
   - anchor: &member_ref
       name: member_uuid
       data_tests:
         - relationships:
-            to: ref('me')
-            field: member_uuid
+            arguments:
+              to: ref('me')
+              field: member_uuid
   - anchor: &booking_ref
       name: booking_id
       data_tests:
         - relationships:
-            to: ref('bookings')
-            field: booking_id
+            arguments:
+              to: ref('bookings')
+              field: booking_id
   - anchor: &dlt_load_id
       name: _dlt_load_id
       data_tests:
         - relationships:
-            to: ref('dlt_loads')
-            field: load_id
+            arguments:
+              to: ref('dlt_loads')
+              field: load_id
 
 
 models:
@@ -24,10 +27,31 @@ models:
     columns:
       - *member_ref
       - *dlt_load_id
+      - name: scan_result_uuid
+        data_tests:
+          - not_null
+          - unique
   - name: bookings
     columns:
       - *member_ref
       - *dlt_load_id
+      - name: booking_id
+        data_tests:
+          - not_null
+          - unique
+      - name: class_history_uuid
+        description: "Null for bookings that do not have a completed workout."
+  - name: bookings_current
+    description: "Latest booking per class, with cancel/rebook duplicates ranked by update time."
+    columns:
+      - name: class__id
+        data_tests:
+          - not_null
+          - unique
+      - name: booking_id
+        data_tests:
+          - not_null
+          - unique
   - name: heart_rate
     columns:
       - *member_ref
@@ -41,8 +65,57 @@ models:
       - name: dlt_parent_id
         data_tests:
           - relationships:
-              to: ref('heart_rate')
-              field: dlt_record_id
+              arguments:
+                to: ref('heart_rate')
+                field: dlt_record_id
+  - name: challenges__years
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('challenges')
+                field: _dlt_id
+  - name: benchmarks__years
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('benchmarks')
+                field: _dlt_id
+  - name: challenge_activity__challenge_histories
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('challenge_activity')
+                field: _dlt_id
+  - name: benchmark_activity__challenge_histories
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('benchmark_activity')
+                field: _dlt_id
+  - name: benchmark_activity__challenge_histories__benchmark_histories
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('benchmark_activity__challenge_histories')
+                field: _dlt_id
+  - name: benchmark_activity__challenge_histories__benchmark_histories__linked_challenges
+    columns:
+      - name: _dlt_parent_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('benchmark_activity__challenge_histories__benchmark_histories')
+                field: _dlt_id
   - name: me
     columns:
       - *dlt_load_id
@@ -54,6 +127,10 @@ models:
     columns:
       - *dlt_load_id
       - *booking_ref
+      - name: performance_summary_id
+        data_tests:
+          - not_null
+          - unique
   - name: telemetry
     columns:
       - *dlt_load_id
@@ -62,13 +139,26 @@ models:
         data_tests:
           - not_null
           - unique
+      - name: class_history_uuid
+        data_tests:
+          - not_null
+          - unique
   - name: telemetry__telemetry
     columns:
       - name: dlt_parent_id
         data_tests:
           - relationships:
-              to: ref('telemetry')
-              field: dlt_record_id
+              arguments:
+                to: ref('telemetry')
+                field: dlt_record_id
+  - name: zone_minutes
+    columns:
+      - name: booking_id
+        data_tests:
+          - not_null
+      - name: zone
+        data_tests:
+          - not_null
   - name: zone_summary
     columns:
       - *booking_ref

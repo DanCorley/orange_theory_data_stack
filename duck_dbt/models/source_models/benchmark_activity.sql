@@ -17,4 +17,4 @@ select
   , _dlt_load_id
   , _dlt_id
 from
-  {{ source('orange_theory_delta', 'benchmark_activity') }}
+  {{ source('orange_theory_raw', 'benchmark_activity') }}

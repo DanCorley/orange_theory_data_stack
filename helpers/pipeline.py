@@ -1,42 +1,63 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Generator
 
 import dlt
-from dlt.sources.rest_api import RESTAPIConfig, rest_api_resources
 from dlt.extract.resource import DltResource
+from dlt.sources.helpers.rest_client.exceptions import IgnoreResponseException
+from dlt.sources.rest_api import RESTAPIConfig, rest_api_resources
 from requests.models import Response
 
-from .auth import OAuth2OTF
+from .auth import get_id_token
+from .config import BOOKINGS_LOOKAHEAD_DAYS
+
+# Sentinel used only to let dlt resolve dependent resources for bookings that
+# have no workout yet. Responses for this id are filtered out below.
+MISSING_WORKOUT_ID = "__no_workout__"
+
+# The bookings endpoint filters by class start time, not by created/updated
+# timestamps. The pipeline uses a rolling class-start window instead. A full
+# refresh starts at January 1 of the current year rather than all history.
+BOOKINGS_INITIAL_START = datetime.now(timezone.utc).strftime("%Y-01-01T00:00:00Z")
+
+
+def ignore_empty_response(response: Response) -> Response:
+    """Ignore empty 200 responses instead of letting dlt parse them as data."""
+    if not response.content:
+        raise IgnoreResponseException
+    return response
+
+
+def add_workout_id_field(record: dict) -> dict:
+    """Add a workout id to every booking so dlt can resolve child resources.
+
+    Bookings without a workout get ``MISSING_WORKOUT_ID`` and are flagged with
+    ``has_workout=False``. The dependent resources filter the sentinel out so
+    no fake rows are written.
+    """
+    workout = record.get("workout") or {}
+    record["has_workout"] = bool(workout.get("id"))
+    if not workout.get("id"):
+        record["workout"] = {"id": MISSING_WORKOUT_ID}
+    return record
 
 
 @dlt.source
-def otf_source(args) -> Generator[DltResource, None, None]:
-
-    _id_token = OAuth2OTF().return_id_token()
-
-    def invalidate_null_content(response: Response) -> Response:
-        """Set the status code to 204 if the response content is an empty string"""
-        if not response.content:
-            response.status_code = 204
-        return response
-
-
-    def add_workout_id_field(record: dict) -> dict:
-        """Add workout.id to the record if it doesn't exist to be used to resolve further endpoints"""
-        if not record.get("workout"):
-            record["workout"] = {'id': 'workout_key'}
-        return record
-
+def otf_source(
+    bookings_start: str = BOOKINGS_INITIAL_START,
+) -> Generator[DltResource, None, None]:
+    id_token = get_id_token()
 
     config: RESTAPIConfig = {
         "client": {
             "base_url": "",
-            "headers": {'Authorization': _id_token},
+            "headers": {"Authorization": id_token},
         },
         "resource_defaults": {
             "primary_key": "id",
-            "write_disposition": "replace" if args.full_refresh else "merge",
-            "table_format": "delta",
+            # Always merge so nested tables get the `_dlt_root_id` column they
+            # need for incremental merges. Full refreshes drop the raw tables
+            # via dlt's `refresh` option instead.
+            "write_disposition": "merge",
         },
         "resources": [
             {
@@ -57,14 +78,15 @@ def otf_source(args) -> Generator[DltResource, None, None]:
                     "data_selector": "items",
                     "path": "https://api.orangetheory.io/v1/bookings/me",
                     "paginator": "single_page",
+                    # The endpoint only filters on class start time. Fetch a
+                    # rolling window around recent/future classes and merge.
+                    # Cancellations are retained so updates are not lost.
                     "params": {
-                        "starts_after": {
-                            "type": "incremental",
-                            "cursor_path": "created_at",
-                            "initial_value": "2021-01-01T00:00:00Z",
-                        },
-                        "ends_before": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        "include_canceled": "false",
+                        "starts_after": bookings_start,
+                        "ends_before": (
+                            datetime.now(timezone.utc) + timedelta(days=BOOKINGS_LOOKAHEAD_DAYS)
+                        ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "include_canceled": "true",
                     },
                 },
             },
@@ -75,8 +97,9 @@ def otf_source(args) -> Generator[DltResource, None, None]:
                     "path": "https://api.orangetheory.io/v1/performance-summaries/{resources.bookings.workout.id}",
                     "paginator": "single_page",
                     "response_actions": [
-                        invalidate_null_content,
-                        {"status_code": 204, "action": "ignore"}
+                        ignore_empty_response,
+                        {"status_code": 204, "action": "ignore"},
+                        {"status_code": 404, "action": "ignore"},
                     ],
                 },
             },
@@ -86,7 +109,7 @@ def otf_source(args) -> Generator[DltResource, None, None]:
                 "endpoint": {
                     "path": "https://api.orangetheory.co/member/members/{resources.me.mbo_client_id}/body-composition",
                     "paginator": "single_page",
-                }
+                },
             },
             {
                 "name": "heart_rate",
@@ -101,14 +124,24 @@ def otf_source(args) -> Generator[DltResource, None, None]:
                 "name": "telemetry",
                 "primary_key": "classHistoryUuid",
                 "include_from_parent": ["id"],
+                "processing_steps": [
+                    # the telemetry endpoint returns a bogus summary for the
+                    # sentinel id instead of an empty response
+                    {"filter": lambda row: row.get("classHistoryUuid") != MISSING_WORKOUT_ID}
+                ],
                 "endpoint": {
                     "path": "https://api.yuzu.orangetheory.com/v1/performance/summary",
                     "paginator": "single_page",
                     "data_selector": "$",
                     "params": {
                         "classHistoryUuid": "{resources.bookings.workout.id}",
-                        "maxDataPoints": 150
+                        "maxDataPoints": 150,
                     },
+                    "response_actions": [
+                        ignore_empty_response,
+                        {"status_code": 204, "action": "ignore"},
+                        {"status_code": 404, "action": "ignore"},
+                    ],
                 },
             },
             {
@@ -138,8 +171,8 @@ def otf_source(args) -> Generator[DltResource, None, None]:
             {
                 # benchmarks have a different schema than challenges, but same endpoint
                 "name": "benchmarks",
-                "include_from_parent": ["mbo_client_id"],
                 "primary_key": ["EquipmentId", "EquipmentName"],
+                "include_from_parent": ["mbo_client_id"],
                 "endpoint": {
                     "path": "https://api.orangetheory.co/challenges/v3.1/member/{resources.me.mbo_client_id}",
                     "data_selector": "$.Dto.Benchmarks[*]",

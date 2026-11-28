@@ -17,6 +17,6 @@ clean-targets:
 
 models:
   dbt_orange_theory:
-    +schema: source_models
+    +schema: marts
     +docs:
       node_color: silver
