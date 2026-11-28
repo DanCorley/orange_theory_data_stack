@@ -1,0 +1,102 @@
+name: Orange Theory overview
+description: A code-defined starter dashboard for classes, performance, zones, and body composition.
+updatedAt: "2026-11-26T00:00:00.000Z"
+tiles:
+  - x: 0
+    "y": 0
+    h: 4
+    w: 9
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: completed-classes
+    tileSlug: completed-classes
+  - x: 9
+    "y": 0
+    h: 4
+    w: 9
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: total-splat-points
+    tileSlug: total-splat-points
+  - x: 18
+    "y": 0
+    h: 4
+    w: 9
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: total-calories
+    tileSlug: total-calories
+  - x: 27
+    "y": 0
+    h: 4
+    w: 9
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: avg-splat-points
+    tileSlug: avg-splat-points
+  - x: 0
+    "y": 4
+    h: 9
+    w: 24
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: splat-points-by-month
+    tileSlug: splat-points-by-month
+  - x: 24
+    "y": 4
+    h: 9
+    w: 12
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: minutes-by-zone
+    tileSlug: minutes-by-zone
+  - x: 0
+    "y": 13
+    h: 10
+    w: 24
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: recent-classes
+    tileSlug: recent-classes
+  - x: 24
+    "y": 13
+    h: 10
+    w: 12
+    tabUuid: null
+    type: saved_chart
+    properties:
+      title: ""
+      hideTitle: false
+      chartSlug: weight-over-time
+    tileSlug: weight-over-time
+filters:
+  metrics: []
+  dimensions: []
+  tableCalculations: []
+tabs: []
+config:
+  isDateZoomDisabled: false
+slug: orange-theory-overview
+spaceSlug: otf
+version: 1

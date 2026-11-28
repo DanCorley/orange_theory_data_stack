@@ -1,0 +1,77 @@
+services:
+  lightdash-db:
+    image: pgvector/pgvector:pg15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lightdash
+      POSTGRES_PASSWORD: ${LIGHTDASH_DB_PASSWORD:-lightdash}
+      POSTGRES_DB: lightdash
+    volumes:
+      - lightdash-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lightdash -d lightdash"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: coollabsio/minio:latest
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_DEFAULT_BUCKETS: lightdash
+      MINIO_EXPIRATION_DAYS: "7"
+    volumes:
+      - ./lightdash/init-minio.sh:/init-minio.sh:ro
+      - lightdash-minio-data:/data
+    entrypoint: ["/bin/sh", "/init-minio.sh"]
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  lightdash:
+    image: lightdash/lightdash:3.414.1
+    platform: linux/amd64
+    restart: unless-stopped
+    depends_on:
+      lightdash-db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:8080/api/v1/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    environment:
+      PGHOST: lightdash-db
+      PGPORT: 5432
+      PGUSER: lightdash
+      PGPASSWORD: ${LIGHTDASH_DB_PASSWORD:-lightdash}
+      PGDATABASE: lightdash
+      LIGHTDASH_SECRET: ${LIGHTDASH_SECRET:-local-lightdash-secret-change-me}
+      PORT: 8080
+      SECURE_COOKIES: "false"
+      TRUST_PROXY: "false"
+      LIGHTDASH_INSTALL_TYPE: docker_image
+      LIGHTDASH_MIGRATION_EXECUTION_MODE: compose
+      SCHEDULER_ENABLED: "false"
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: http://localhost:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: lightdash
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_FORCE_PATH_STYLE: "true"
+    volumes:
+      # Mount at the same absolute path that is stored in the DuckLake catalog.
+      # Writable because the DuckLake SQLite catalog needs to open read-write.
+      - ${LIGHTDASH_DATA_DIR:?set LIGHTDASH_DATA_DIR}:${LIGHTDASH_DATA_DIR:?set LIGHTDASH_DATA_DIR}
+
+volumes:
+  lightdash-db-data:
+  lightdash-minio-data:

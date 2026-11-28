@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+        - encode:
+            xRef:
+              field: body_composition_test_datetime
+            yRef:
+              field: body_composition_avg_weight
+          showSymbol: true
+          smooth: true
+          type: line
+      xAxis:
+        - name: Scan date
+      yAxis:
+        - name: Weight
+    layout:
+      showGridY: true
+      xField: body_composition_test_datetime
+      yField:
+        - body_composition_avg_weight
+  type: cartesian
+contentType: chart
+metricQuery:
+  dimensions:
+    - body_composition_test_datetime
+  exploreName: body_composition
+  filters: {}
+  limit: 50
+  metrics:
+    - body_composition_avg_weight
+  tableCalculations: []
+  sorts:
+    - descending: false
+      fieldId: body_composition_test_datetime
+name: Weight over time
+slug: weight-over-time
+spaceSlug: otf
+tableName: body_composition
+version: 1

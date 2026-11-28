@@ -1,0 +1,87 @@
+type: model
+name: zone_summary
+label: Heart-rate zones
+description: Minutes spent in each heart-rate zone per class.
+
+sql_from: "ducklake.marts.zone_summary"
+
+dimensions:
+  - name: booking_id
+    sql: ${TABLE}.booking_id
+    type: string
+    hidden: true
+
+  - name: zone
+    sql: ${TABLE}.zone
+    type: string
+    colors:
+      gray: "#9CA3AF"
+      blue: "#3B82F6"
+      green: "#10B981"
+      orange: "#F59E0B"
+      red: "#EF4444"
+
+  - name: class_started_at
+    sql: ${TABLE}.class_started_at
+    type: timestamp
+    time_intervals:
+      - DAY
+      - WEEK
+      - MONTH
+      - QUARTER
+      - YEAR
+
+  - name: class_name
+    sql: ${TABLE}.class_name
+    type: string
+
+  - name: class_type
+    sql: ${TABLE}.class_type
+    type: string
+
+  - name: coach_name
+    sql: ${TABLE}.coach_name
+    type: string
+
+  - name: minutes_in_zone
+    sql: ${TABLE}.minutes_in_zone
+    type: number
+    label: Minutes in zone
+    format: "#,##0"
+
+  - name: percent_minutes_in_zone
+    sql: ${TABLE}.percent_minutes_in_zone
+    type: number
+    label: Percent of class
+    format: "#,##0.0"
+
+metrics:
+  total_minutes:
+    type: sum
+    sql: ${TABLE}.minutes_in_zone
+    label: Total minutes
+    format: "#,##0"
+
+  avg_percent:
+    type: average
+    sql: 100.0 * ${TABLE}.percent_minutes_in_zone
+    label: Avg percent of class
+    format: "#,##0.0"
+
+  orange_red_minutes:
+    type: sum
+    sql: case when ${TABLE}.zone in ('orange', 'red') then ${TABLE}.minutes_in_zone else 0 end
+    label: Orange + red minutes
+    format: "#,##0"
+
+  green_blue_minutes:
+    type: sum
+    sql: case when ${TABLE}.zone in ('green', 'blue') then ${TABLE}.minutes_in_zone else 0 end
+    label: Green + blue minutes
+    format: "#,##0"
+
+  orange_red_percent:
+    type: average
+    sql: 100.0 * case when ${TABLE}.zone in ('orange', 'red') then ${TABLE}.percent_minutes_in_zone end
+    label: Avg orange + red %
+    format: "#,##0.0"

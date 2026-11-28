@@ -1,0 +1,43 @@
+chartConfig:
+  config:
+    columns:
+      bookings_current_calories_burned:
+        name: Calories
+      bookings_current_class_name:
+        frozen: true
+        name: Class
+      bookings_current_class_started_at:
+        frozen: true
+        name: Date
+      bookings_current_coach_name:
+        name: Coach
+      bookings_current_splat_points:
+        name: Splats
+      bookings_current_studio_name:
+        name: Studio
+    hideRowNumbers: true
+    showColumnCalculation: true
+  type: table
+contentType: chart
+metricQuery:
+  dimensions:
+    - bookings_current_class_started_at
+    - bookings_current_class_name
+    - bookings_current_coach_name
+    - bookings_current_studio_name
+    - bookings_current_splat_points
+    - bookings_current_calories_burned
+    - bookings_current_canceled
+  exploreName: bookings_current
+  filters: {}
+  limit: 25
+  metrics: []
+  tableCalculations: []
+  sorts:
+    - descending: true
+      fieldId: bookings_current_class_started_at
+name: Recent classes
+slug: recent-classes
+spaceSlug: otf
+tableName: bookings_current
+version: 1

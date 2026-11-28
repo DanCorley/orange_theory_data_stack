@@ -1,0 +1,21 @@
+chartConfig:
+  config:
+    label: Total splat points
+    selectedField: performance_summaries_total_splat_points
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+metricQuery:
+  dimensions: []
+  exploreName: performance_summaries
+  filters: {}
+  limit: 1
+  metrics:
+    - performance_summaries_total_splat_points
+  tableCalculations: []
+  sorts: []
+name: Total splat points
+slug: total-splat-points
+spaceSlug: otf
+tableName: performance_summaries
+version: 1

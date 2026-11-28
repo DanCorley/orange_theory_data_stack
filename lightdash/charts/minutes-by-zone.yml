@@ -1,0 +1,24 @@
+chartConfig:
+  config:
+    groupFieldIds:
+      - zone_summary_zone
+    metricId: zone_summary_total_minutes
+  type: pie
+contentType: chart
+metricQuery:
+  dimensions:
+    - zone_summary_zone
+  exploreName: zone_summary
+  filters: {}
+  limit: 10
+  metrics:
+    - zone_summary_total_minutes
+  tableCalculations: []
+  sorts:
+    - descending: true
+      fieldId: zone_summary_total_minutes
+name: Minutes by heart-rate zone
+slug: minutes-by-zone
+spaceSlug: otf
+tableName: zone_summary
+version: 1
