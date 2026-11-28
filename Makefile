@@ -3,37 +3,49 @@ ifneq (,$(wildcard ./.env))
     export
 endif
 
+VENV := .venv
+PYTHON := $(VENV)/bin/python
+PIP := $(VENV)/bin/pip
+DUCKLAKE_CATALOG := $(CURDIR)/data/ducklake/catalog.sqlite
+DUCKLAKE_DATA := $(CURDIR)/data/ducklake/files
+
+.DEFAULT_GOAL := help
+
+.PHONY: help setup venv requirements run full-refresh compact run-dbt
+
+help:
+	@echo "Common:"
+	@echo "  make setup             Create .env and install dependencies"
+	@echo "  make run               Load data and build dbt views"
+	@echo ""
+	@echo "Warehouse:"
+	@echo "  make full-refresh      Reload raw tables"
+	@echo "  make compact           Compact DuckLake files"
+	@echo "  make run-dbt           Run dbt only"
+
+setup:
+	@if [ ! -f .env ]; then cp .env.example .env; echo "Created .env - fill in your Orange Theory credentials."; fi
+	$(MAKE) venv
+	@echo "Next: edit .env, then run 'make run'."
+
 venv:
-	rm -rf .venv;
-	python3 -m venv .venv && \
-  source .venv/bin/activate && \
-  pip install -r requirements.txt -U;
-
-build:
-	docker compose build;
-	cd metabase/plugins \
-	  && curl -LO https://github.com/MotherDuck-Open-Source/metabase_duckdb_driver/releases/download/$(DUCK_DB_DRIVER_VERSION)/duckdb.metabase-driver.jar;
-
-up:
-	docker compose up -d --force-recreate;
-
-logs:
-	docker compose logs -f -n 10;
-
-down:
-	docker compose down -v;
-
-run-dbt:
-	dbt run --project-dir dbt --profiles-dir dbt;
-
-dbt-metabase:
-	dbt-metabase --config-path dbt/dbt_metabase_config.yml models;
-
-lint:
-	cd dbt && sqlfluff lint;
+	python3 -m venv $(VENV)
+	$(PIP) install --upgrade pip
+	$(PIP) install -r requirements-dev.txt
 
 requirements:
-	python3 -m venv .venv && \
-  source .venv/bin/activate && \
-	pip install pip-tools && \
-	pip-compile requirements.in;
+	$(PIP) install -q 'pip-tools==7.7.0'
+	$(VENV)/bin/pip-compile requirements.in
+	$(VENV)/bin/pip-compile requirements-dev.in
+
+run:
+	$(PYTHON) otf_pipeline.py
+
+full-refresh:
+	$(PYTHON) otf_pipeline.py --full-refresh
+
+compact:
+	$(PYTHON) -m helpers.maintenance
+
+run-dbt:
+	OTF_DUCKLAKE_CATALOG=$(DUCKLAKE_CATALOG) OTF_DUCKLAKE_DATA=$(DUCKLAKE_DATA) $(VENV)/bin/dbt build --project-dir duck_dbt --profiles-dir duck_dbt

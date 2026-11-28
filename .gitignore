@@ -143,6 +143,12 @@ venv.bak/
 .dmypy.json
 dmypy.json
 
+# ruff
+.ruff_cache/
+
+# dbt-generated machine state
+.user.yml
+
 # Pyre type checker
 .pyre/
 
@@ -175,7 +181,9 @@ secrets.toml
 .dlt/*.json
 duck_dbt/logs/*
 
-otf_api_data/**/*.parquet
-otf_api_data/**/*.json*
-otf_api_data/**/init
-metabase/plugins/*
+# local DuckLake data
+data/*
+!data/.gitkeep
+
+# Lightdash CLI local state
+lightdash/.lightdash-metadata.json

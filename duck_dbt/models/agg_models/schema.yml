@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: bookings_weekly
+    columns:
+      - name: week_start
+        data_tests:
+          - not_null
+          - unique
+
+  - name: benchmark_prs
+    columns:
+      - name: challenge_name
+        data_tests:
+          - not_null
+          - unique
+
+  - name: benchmark_attempts
+    columns:
+      - name: attempt_id
+        data_tests:
+          - not_null
+          - unique
+      - name: result_value
+        data_tests:
+          - not_null
+
+  - name: telemetry_minutes
+    columns:
+      - name: class_history_uuid
+        data_tests:
+          - not_null
+      - name: minute_of_class
+        data_tests:
+          - not_null
+
+  - name: body_composition_change
+    columns:
+      - name: last_scan_at
+        data_tests:
+          - not_null
+
+  - name: challenge_history
+    columns:
+      - name: challenge_name
+        data_tests:
+          - not_null

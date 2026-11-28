@@ -24,4 +24,4 @@ select
   , metric_entry__min_value
   , metric_entry__max_value
 from
-  {{ source('orange_theory_delta', 'challenge_activity') }} 
+  {{ source('orange_theory_raw', 'challenge_activity') }}

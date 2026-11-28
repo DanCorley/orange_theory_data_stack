@@ -1,8 +1,16 @@
 dbt_orange_theory:
   outputs:
-    dev:
+    ducklake:
       type: duckdb
-      path: otf_api_data/duck.db
-      plugins:
-        - module: delta
-  target: dev
+      path: ":memory:"
+      database: ducklake
+      schema: marts
+      threads: 1
+      extensions:
+        - ducklake
+      attach:
+        - alias: ducklake
+          path: "ducklake:sqlite:{{ env_var('OTF_DUCKLAKE_CATALOG', 'data/ducklake/catalog.sqlite') }}"
+          options:
+            data_path: "{{ env_var('OTF_DUCKLAKE_DATA', 'data/ducklake/files') }}"
+  target: ducklake

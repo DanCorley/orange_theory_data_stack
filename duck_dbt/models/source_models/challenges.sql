@@ -6,4 +6,4 @@ select
   , _dlt_load_id
   , _dlt_id
 from
-  {{ source('orange_theory_delta', 'challenges') }} 
+  {{ source('orange_theory_raw', 'challenges') }}

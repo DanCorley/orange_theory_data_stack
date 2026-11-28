@@ -1,88 +1,97 @@
 # OTF Pipeline: Reverse Engineering Orange Theory Workout Data
 
-This project reverse engineers the Orange Theory Fitness APIs to extract workout data for local, personal use.  **Your data stays local – no data is stored on any remote server**, prioritizing your privacy.
+This project reverse engineers the Orange Theory Fitness APIs to extract workout
+data for local, personal use. **Your data stays local - no data is stored on any
+remote server**, prioritizing your privacy.
 
-This pipeline incrementally extracts data from the Orange Theory API using dlt, transforms it with dbt within a DuckDB database, and provides a Dockerized Metabase instance for data exploration.
+dlt extracts the API data into DuckLake, and dbt builds the marts in the same
+catalog. The marts are ready to be queried by a BI tool.
 
-Interested in saving your data to another format?  Check out the [Exporting to other file types](#other-filetypes) section below.
+```text
+Orange Theory API
+  └─ dlt ──> DuckLake / raw
+                 └─ dbt ──> DuckLake / marts
+```
 
-## Key Features:
+## Key Features
 
-*   **Privacy-Focused:** All data processing and storage occur locally.
-*   **Incremental Extraction:**  Data is pulled in stages, allowing for updates and avoiding full data downloads.
-*   **dbt Transformations:**  Data is cleaned and transformed using dbt (data build tool) for consistent and reusable logic.
-*   **DuckDB Database:** Leverages DuckDB for fast, in-memory data processing.
-*   **Dockerized Metabase:** Provides a playground for data exploration.
+- **Privacy-focused:** all data processing and storage stay local.
+- **Incremental extraction:** bookings use a rolling class-start window, and
+  dlt merges updates instead of replacing the whole dataset.
+- **DuckLake storage:** raw and transformed data live in one catalog, backed by
+  local Parquet files and a local SQLite catalog.
+- **Mostly views:** dbt models are views, so new dlt rows flow into the marts
+  without rerunning dbt. Rerun dbt only when model SQL or schemas change.
 
-## Tech Stack:
+## Tech Stack
 
-*   **dlt:**  [https://dlthub.com](https://dlthub.com) - Data Load Tool for extracting data.
-*   **DuckDB:** [https://duckdb.org](https://duckdb.org) -  Embedded, in-process SQL OLAP database.
-*   **dbt:** [https://www.getdbt.com](https://www.getdbt.com) - Transformation tool.
-*   **Metabase:** [https://www.metabase.com](https://www.metabase.com) - Open source business intelligence tool.
+- **dlt:** [https://dlthub.com](https://dlthub.com) - extraction and loading.
+- **DuckLake:** [https://ducklake.select](https://ducklake.select) - lakehouse
+  format over Parquet with a SQLite catalog.
+- **dbt:** [https://www.getdbt.com](https://www.getdbt.com) - transformations.
 
-## Getting Started:
+## Prerequisites
 
-1.  **Environment Setup:**
+- Python 3.11
+- `make`
+- An Orange Theory account
 
-    *   Copy `.env.example` to `.env` and fill in your Orange Theory email and password:
+## Getting Started
 
-        ```bash
-        cp .env.example .env
-        ```
+1. **Set up the project**
 
-        **Note:**  These credentials are only used locally and never stored remotely.
+   ```bash
+   make setup
+   ```
 
-2.  **Data Extraction and Transformation:**
+   This creates `.env` from `.env.example` and installs the Python
+   dependencies. Edit `.env` and fill in `ORANGE_THEORY_EMAIL` and
+   `ORANGE_THEORY_PASSWORD`.
 
-    *   Create a virtual environment (recommended):
+2. **Load data**
 
-        ```bash
-        make venv
-        ```
+   ```bash
+   make run
+   ```
 
-    *   Run the data extraction and transformation pipeline:
+   This extracts raw data with dlt, validates it, compacts DuckLake, and runs
+   `dbt build` to refresh the views and tests.
 
-        ```bash
-        python otf_pipeline.py
-        ```
+   Use `make full-refresh` to drop and reload the raw tables. Add `--skip-dbt`
+   to `otf_pipeline.py` to extract and validate raw data without the dbt step.
 
-        This command uses `dlt` to download data and create dbt models in DuckDB.
+   Bookings are fetched for a rolling class-date window:
+   `OTF_BOOKINGS_LOOKBACK_DAYS` (default 30) before the latest past class
+   already loaded through `OTF_BOOKINGS_LOOKAHEAD_DAYS` (default 30) ahead.
+   The bookings endpoint only filters on class start time, so this keeps normal
+   runs small while still catching up after a long gap. Cancellations are
+   included, and `bookings_current` keeps the latest booking per class.
 
-    *   Raw data is stored in `./otf_api_data/` as delta tables.
+## Data Layout
 
-3.  **Metabase & DuckDB Setup:**
+```text
+data/ducklake/
+  catalog.sqlite   DuckLake catalog (SQLite)
+  files/           Parquet data files
+```
 
-    *   Build the DuckDB Metabase driver and Docker image:
+Both dlt and dbt attach this catalog. dlt writes the `raw` schema; dbt writes
+the `marts` schema.
 
-        ```bash
-        make build
-        ```
+The catalog is local and single-writer. Running the pipeline while another
+process is querying can briefly block queries; for a local, single-user setup
+this is acceptable.
 
-    *   Start the Metabase container:
-        * set initial POSTGRES_ credentials to your .env file, then run
-        ```bash
-        make up
-        ```
+### Full refresh
 
-        This will launch Metabase. Access it at `http://localhost:3000`. 
+`--full-refresh` drops the raw tables and reloads them, starting bookings from
+January 1 of the current year.
 
-    *   Stop the Metabase container when finished:
+## Changing the loader format
 
-        ```bash
-        make down
-        ```
-
-
-## Status:
-
-*   [x] Data extraction with dlt
-*   [x] Transformations with dbt and DuckDB
-*   [x] Dockerized DuckDB-Metabase
-*   [ ] Fully configured data dashboard insights in Metabase
-
-## <a name="other-filetypes"></a>Exporting to other file types:
-
-using dlt as a backbone for this project enables us to easily export our data to other file types.  For example, we can comment out the `"table_format": "delta"` line in [helpers/pipeline.py](./helpers/pipeline.py) to automatically write jsonl files.
-
-**Note**: Using delta as our default filetype allows for incremental unloading of data.  If you change the filetype, you will likely refresh ALL data on each run.
+dlt is the extraction backbone, so exporting to another format is a destination
+change rather than a rewrite. This project uses dlt's native DuckLake
+destination configured in [helpers/ducklake.py](./helpers/ducklake.py) and
+Parquet normalization in [.dlt/config.toml](./.dlt/config.toml). If you change
+the destination, update the dbt source definitions in
+[duck_dbt/models/sources.yml](./duck_dbt/models/sources.yml) to match.
