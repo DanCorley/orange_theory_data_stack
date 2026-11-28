@@ -1,0 +1,5 @@
+type: connector
+driver: duckdb
+allow_host_access: true
+
+attach: "'ducklake:sqlite:{{ .env.OTF_DUCKLAKE_CATALOG }}' (DATA_PATH '{{ .env.OTF_DUCKLAKE_DATA }}')"

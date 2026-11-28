@@ -1,0 +1,27 @@
+type: explore
+
+display_name: Class replay
+metrics_view: replay
+
+dimensions:
+  - class
+  - class_type
+  - coach
+  - minute_of_class
+measures:
+  - avg_hr
+  - max_hr
+  - avg_tread_speed
+  - avg_tread_incline
+  - avg_row_speed
+
+defaults:
+  dimensions:
+    - minute_of_class
+  measures:
+    - avg_hr
+    - avg_tread_speed
+    - avg_tread_incline
+    - avg_row_speed
+  time_range: P12M
+  comparison_mode: none

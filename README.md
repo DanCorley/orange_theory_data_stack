@@ -87,6 +87,13 @@ this is acceptable.
 `--full-refresh` drops the raw tables and reloads them, starting bookings from
 January 1 of the current year.
 
+## Rill prototype
+
+`make rill` starts a local Rill Developer project over the same DuckLake
+catalog, with seven explore dashboards covering training load, habits,
+heart-rate zones, body composition, benchmarks, and class replay. See
+[rill/README.md](./rill/README.md).
+
 ## Changing the loader format
 
 dlt is the extraction backbone, so exporting to another format is a destination

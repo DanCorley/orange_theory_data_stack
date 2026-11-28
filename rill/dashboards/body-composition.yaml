@@ -1,0 +1,17 @@
+type: explore
+
+display_name: Body composition
+metrics_view: body
+
+dimensions: '*'
+measures:
+  - weight
+  - body_fat_percent
+  - lean_mass
+  - skeletal_muscle_mass
+  - body_fat_mass
+  - bmi
+
+defaults:
+  time_range: P5Y
+  comparison_mode: none

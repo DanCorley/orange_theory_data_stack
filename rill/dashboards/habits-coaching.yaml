@@ -1,0 +1,29 @@
+type: explore
+
+display_name: Habits & coaching
+metrics_view: bookings
+
+dimensions:
+  - day_of_week
+  - hour_of_day
+  - coach
+  - studio
+  - class_type
+measures:
+  - classes
+  - cancellation_rate
+  - avg_booking_lead_time_days
+  - weekend_classes
+
+time_zones:
+  - America/Chicago
+lock_time_zone: true
+
+defaults:
+  dimensions:
+    - day_of_week
+  measures:
+    - classes
+    - cancellation_rate
+  time_range: P12M
+  comparison_mode: none

@@ -14,6 +14,7 @@ with weekly as (
     {{ ref('bookings_current') }}
   where
     class__starts_at_local < now()
+    and not canceled
   group by
     week_start
 

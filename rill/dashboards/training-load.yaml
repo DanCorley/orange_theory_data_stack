@@ -1,0 +1,21 @@
+type: explore
+
+display_name: Training load
+metrics_view: weekly
+
+dimensions: '*'
+measures:
+  - classes
+  - completed_classes
+  - splat_points
+  - calories
+  - avg_splat_points
+  - rolling_4w_avg_splat_points
+
+time_zones:
+  - America/Chicago
+lock_time_zone: true
+
+defaults:
+  time_range: P12M
+  comparison_mode: time

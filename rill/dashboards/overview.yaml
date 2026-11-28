@@ -1,0 +1,15 @@
+type: explore
+
+display_name: Overview
+metrics_view: bookings
+
+dimensions: '*'
+measures: '*'
+
+time_zones:
+  - America/Chicago
+lock_time_zone: true
+
+defaults:
+  time_range: P12M
+  comparison_mode: time

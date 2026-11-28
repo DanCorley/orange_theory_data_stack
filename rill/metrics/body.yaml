@@ -1,0 +1,48 @@
+version: 1
+type: metrics_view
+
+display_name: Body composition
+connector: ducklake
+database: catalog
+database_schema: marts
+table: body_composition
+timeseries: test_datetime
+smallest_time_grain: day
+
+dimensions:
+  - name: scan
+    display_name: Scan
+    expression: strftime(test_datetime, '%Y-%m-%d')
+  - name: in_body_type
+    display_name: InBody type
+    column: in_body_type
+
+measures:
+  - name: scans
+    display_name: Scans
+    expression: count(*)
+    format_d3: ","
+  - name: weight
+    display_name: Weight (lb)
+    expression: avg(weight)
+    format_d3: ".1f"
+  - name: body_fat_percent
+    display_name: Body fat %
+    expression: avg(pbf)
+    format_d3: ".1f"
+  - name: lean_mass
+    display_name: Lean mass (lb)
+    expression: avg(lbm)
+    format_d3: ".1f"
+  - name: skeletal_muscle_mass
+    display_name: Skeletal muscle mass (lb)
+    expression: avg(smm)
+    format_d3: ".1f"
+  - name: body_fat_mass
+    display_name: Body fat mass (lb)
+    expression: avg(bfm)
+    format_d3: ".1f"
+  - name: bmi
+    display_name: BMI
+    expression: avg(coalesce(bmi__v_double, bmi))
+    format_d3: ".1f"
